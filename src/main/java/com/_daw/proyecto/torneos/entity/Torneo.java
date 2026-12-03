@@ -34,7 +34,7 @@ public class Torneo {
     @Column(nullable = false)
     private LocalDate fechaFin;
 
-    @Column(nullable = false)
+    @Column(nullable = false)git status
     private int maxParticipantes;
 
     @Enumerated(EnumType.STRING)
