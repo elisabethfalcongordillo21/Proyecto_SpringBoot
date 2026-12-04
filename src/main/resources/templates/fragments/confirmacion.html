@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<!--
+  Fragmento reutilizable para acciones críticas (borrar, desactivar, cancelar...).
+  Pinta un botón dentro de un formulario POST; al pulsarlo se abre el modal de
+  confirmación del layout base y solo se envía si el usuario confirma.
+
+  Uso:
+    <div th:replace="~{fragments/confirmacion :: boton(
+            @{/torneos/{id}/borrar(id=${torneo.id})},
+            '¿Seguro que quieres borrar este torneo?',
+            'Borrar',
+            'btn btn-danger btn-sm')}"></div>
+-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<form th:fragment="boton(accion, mensaje, texto, clase)"
+      th:action="${accion}" method="post" class="d-inline"
+      th:attr="data-confirmar=${mensaje}">
+    <button type="submit" th:class="${clase}" th:text="${texto}">Borrar</button>
+</form>
+
+</body>
+</html>

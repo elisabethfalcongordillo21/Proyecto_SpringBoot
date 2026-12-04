@@ -1,10 +1,10 @@
-package com._daw.proyecto.repository;
+package com._daw.proyecto.seguridad.repository;
 
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import com._daw.proyecto.model.Rol;
+import com._daw.proyecto.seguridad.model.Rol;
 
 public interface RolRepository extends JpaRepository<Rol, Long> {
 
