@@ -5,8 +5,8 @@ import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
-import com._daw.proyecto.seguridad.model.Rol;
-import com._daw.proyecto.seguridad.model.Usuario;
+import com._daw.proyecto.seguridad.entity.Rol;
+import com._daw.proyecto.seguridad.entity.Usuario;
 import com._daw.proyecto.seguridad.repository.RolRepository;
 import com._daw.proyecto.seguridad.repository.UsuarioRepository;
 

@@ -2,7 +2,7 @@ package com._daw.proyecto.seguridad.service;
 
 import org.springframework.stereotype.Service;
 
-import com._daw.proyecto.seguridad.model.Usuario;
+import com._daw.proyecto.seguridad.entity.Usuario;
 
 import lombok.extern.slf4j.Slf4j;
 
