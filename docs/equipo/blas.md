@@ -79,3 +79,4 @@ Rama: `Blas` · Paquete: `com._daw.proyecto.seguridad`
 - **2026-12-04 21:00** — Renombrado `seguridad.model` → `seguridad.entity` para coincidir con lo que usa Eli
   (`com._daw.proyecto.seguridad.entity.Usuario`). Creado el sistema de seguimiento: `CLAUDE.md` común,
   `docs/equipo/{blas,eli,ivan}.md` y `CLAUDE.local.md` personal.
+- **2026-12-04 21:07** — Subido a `Blas` el cambio de paquete y el sistema de seguimiento. Commit `161f049`.
