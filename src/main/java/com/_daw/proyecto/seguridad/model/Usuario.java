@@ -1,4 +1,4 @@
-package com._daw.proyecto.model;
+package com._daw.proyecto.seguridad.model;
 
 import java.time.LocalDateTime;
 import java.util.HashSet;
@@ -63,7 +63,7 @@ public class Usuario {
     @Column(name = "fecha_registro", nullable = false, updatable = false)
     private LocalDateTime fechaRegistro;
 
-    @ManyToMany(fetch = FetchType.EAGER)
+    @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
         name = "usuario_rol",
         joinColumns = @JoinColumn(name = "id_usuario"),

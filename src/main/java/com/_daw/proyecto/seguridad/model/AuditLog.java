@@ -1,4 +1,4 @@
-package com._daw.proyecto.model;
+package com._daw.proyecto.seguridad.model;
 
 import java.time.LocalDateTime;
 
