@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!--
+  Layout base. Uso en cualquier página:
+
+  <html th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
+    <head><title>Mi página</title></head>
+    <body>
+      <main> ...contenido... </main>
+    </body>
+  </html>
+-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:fragment="layout(title, content)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:replace="${title}">Proyecto</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="logo" th:href="@{/}">Proyecto</a>
+        <nav class="nav">
+            <a th:href="@{/}">Inicio</a>
+            <a href="#">Torneos</a>
+            <a href="#">Juegos</a>
+            <a href="#">Ofertas</a>
+        </nav>
+        <div class="nav-user">
+            <a href="#">Iniciar sesión</a>
+            <a href="#" class="btn">Registrarse</a>
+        </div>
+    </div>
+</header>
+
+<main class="container site-main" th:replace="${content}">
+    Contenido de la página
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        &copy; <span th:text="${#temporals.year(#temporals.createNow())}">2026</span> Proyecto · 2º DAW
+    </div>
+</footer>
+
+</body>
+</html>
