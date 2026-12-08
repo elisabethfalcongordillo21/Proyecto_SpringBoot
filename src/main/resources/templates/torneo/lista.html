@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+    th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
+
+<head>
+    <title>Listado de torneos</title>
+</head>
+
+<body>
+
+    <main class="container py-4">
+
+        <h1 class="mb-4">Listado de torneos</h1>
+
+        <!-- Mensajes -->
+        <div th:if="${mensaje}" class="alert alert-success"
+            th:text="${mensaje}">
+        </div>
+
+        <div th:if="${error}" class="alert alert-danger"
+            th:text="${error}">
+        </div>
+
+        <!-- Crear torneo -->
+        <a th:href="@{/torneo/nuevo}" class="btn btn-primary mb-3">
+            Nuevo torneo
+        </a>
+
+        <!-- Buscador y filtros -->
+        <form th:action="@{/torneo/lista}" method="get"
+            class="row g-3 mb-4">
+
+            <div class="col-md-5">
+                <label class="form-label">Nombre</label>
+
+                <input type="text" name="nombre"
+                    class="form-control"
+                    placeholder="Buscar torneo"
+                    th:value="${nombre}">
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Estado</label>
+
+                <select name="estado" class="form-select">
+
+                    <option value="">Todos los estados</option>
+
+                    <option th:each="e : ${estados}"
+                        th:value="${e}"
+                        th:text="${e}"
+                        th:selected="${e == estado}">
+                    </option>
+
+                </select>
+            </div>
+
+            <div class="col-md-3 d-flex align-items-end gap-2">
+
+                <button type="submit" class="btn btn-primary">
+                    Buscar
+                </button>
+
+                <a th:href="@{/torneo/lista}"
+                    class="btn btn-secondary">
+                    Limpiar
+                </a>
+
+            </div>
+
+        </form>
+
+        <!-- Tabla de torneos -->
+        <div class="table-responsive">
+
+            <table class="table table-striped table-bordered align-middle">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Fecha de inicio</th>
+                        <th>Fecha de fin</th>
+                        <th>Plazas</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="torneo : ${torneos}">
+
+                        <td th:text="${torneo.idTorneo}"></td>
+
+                        <td th:text="${torneo.nombre}"></td>
+
+                        <td th:text="${torneo.fechaInicio}"></td>
+
+                        <td th:text="${torneo.fechaFin}"></td>
+
+                        <td th:text="${torneo.maxParticipantes}"></td>
+
+                        <td th:text="${torneo.estado}"></td>
+
+                        <td>
+
+                            <!-- Editar -->
+                            <a th:href="@{/torneo/editar/{id}(id=${torneo.idTorneo})}"
+                                class="btn btn-warning btn-sm">
+                                Editar
+                            </a>
+
+                            <!-- Inscripciones -->
+                            <a th:href="@{/inscripcion/lista/{id}(id=${torneo.idTorneo})}"
+                                class="btn btn-info btn-sm">
+                                Inscripciones
+                            </a>
+
+                            <!-- Partidos -->
+                            <a th:href="@{/partido/lista/{id}(id=${torneo.idTorneo})}"
+                                class="btn btn-primary btn-sm">
+                                Partidos
+                            </a>
+
+                            <!-- Cerrar inscripciones -->
+                            <form th:if="${torneo.estado.name() == 'ABIERTO'}"
+                                th:action="@{/torneo/cerrar/{id}(id=${torneo.idTorneo})}"
+                                method="post" class="d-inline">
+
+                                <button type="submit"
+                                    class="btn btn-secondary btn-sm">
+                                    Cerrar
+                                </button>
+
+                            </form>
+
+                            <!-- Cancelar torneo -->
+                            <div th:if="${torneo.estado.name() != 'CANCELADO' 
+                                and torneo.estado.name() != 'FINALIZADO'}"
+                                class="d-inline">
+
+                                <div th:replace="~{fragments/confirmacion :: boton(
+                                    @{/torneo/cancelar/{id}(id=${torneo.idTorneo})},
+                                    '¿Seguro que quieres cancelar este torneo?',
+                                    'Cancelar',
+                                    'btn btn-outline-danger btn-sm')}">
+                                </div>
+
+                            </div>
+
+                            <!-- Eliminar torneo -->
+                            <div th:replace="~{fragments/confirmacion :: boton(
+                                @{/torneo/eliminar/{id}(id=${torneo.idTorneo})},
+                                '¿Seguro que quieres eliminar este torneo?',
+                                'Eliminar',
+                                'btn btn-danger btn-sm')}">
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    <tr th:if="${torneos.isEmpty()}">
+                        <td colspan="7" class="text-center">
+                            No hay torneos disponibles
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Paginacion -->
+        <div class="d-flex justify-content-center align-items-center gap-3"
+            th:if="${torneos.totalPages > 0}">
+
+            <a th:if="${torneos.hasPrevious()}"
+                th:href="@{/torneo/lista(
+                    pagina=${pagina - 1},
+                    nombre=${nombre},
+                    estado=${estado})}"
+                class="btn btn-outline-primary">
+                Anterior
+            </a>
+
+            <span th:text="'Página ' + (${pagina} + 1)
+                + ' de ' + ${torneos.totalPages}">
+            </span>
+
+            <a th:if="${torneos.hasNext()}"
+                th:href="@{/torneo/lista(
+                    pagina=${pagina + 1},
+                    nombre=${nombre},
+                    estado=${estado})}"
+                class="btn btn-outline-primary">
+                Siguiente
+            </a>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>
