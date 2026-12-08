@@ -7,11 +7,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com._daw.proyecto.torneos.enums.EstadoTorneo;
-import com._daw.proyecto.seguridad.entity.Usuario;
+import com._daw.proyecto.seguridad.model.Usuario;
 import com._daw.proyecto.datos.entity.Juego;
 
 @Entity
-@Table(name = "torneos")
+@Table(name = "torneo")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -34,7 +34,7 @@ public class Torneo {
     @Column(nullable = false)
     private LocalDate fechaFin;
 
-    @Column(nullable = false)git status
+    @Column(nullable = false)
     private int maxParticipantes;
 
     @Enumerated(EnumType.STRING)

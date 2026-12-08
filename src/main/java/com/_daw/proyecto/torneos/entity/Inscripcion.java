@@ -5,15 +5,13 @@ import lombok.*;
 import java.time.LocalDateTime;
 
 import com._daw.proyecto.torneos.enums.EstadoInscripcion;
-import com._daw.proyecto.seguridad.entity.Usuario;
+import com._daw.proyecto.seguridad.model.Usuario;
 
 @Entity
 @Table(
-    name = "inscripciones",
+    name = "inscripcion",
     uniqueConstraints = {
-        @UniqueConstraint(
-            columnNames = {"id_usuario", "id_torneo"}
-        )
+        @UniqueConstraint(columnNames = {"id_usuario", "id_torneo"})
     }
 )
 @Getter
