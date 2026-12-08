@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+    th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
+
+<head>
+    <title>Formulario de torneo</title>
+</head>
+
+<body>
+
+    <main class="container py-4">
+
+        <h1 th:if="${torneo.idTorneo == null}">Nuevo torneo</h1>
+        <h1 th:if="${torneo.idTorneo != null}">Editar torneo</h1>
+
+        <div th:if="${error}" class="alert alert-danger"
+            th:text="${error}">
+        </div>
+
+        <form th:action="@{/torneo/guardar}"
+            th:object="${torneo}" method="post">
+
+            <input type="hidden" th:field="*{idTorneo}">
+
+            <div class="mb-3">
+                <label class="form-label">Nombre</label>
+                <input type="text" th:field="*{nombre}"
+                    class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Descripción</label>
+                <textarea th:field="*{descripcion}"
+                    class="form-control" rows="4">
+                </textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Fecha de inicio</label>
+                <input type="date" th:field="*{fechaInicio}"
+                    class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Fecha de fin</label>
+                <input type="date" th:field="*{fechaFin}"
+                    class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Máximo de participantes</label>
+
+                <input type="number" th:field="*{maxParticipantes}"
+                    class="form-control" min="2" required>
+
+                <small class="text-secondary">
+                    Para la eliminación directa se necesitan
+                    2, 4, 8, 16, 32... participantes inscritos.
+                </small>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Estado</label>
+
+                <select th:field="*{estado}" class="form-select" required>
+
+                    <option th:each="e : ${estados}"
+                        th:value="${e}" th:text="${e}">
+                    </option>
+
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-success">
+                Guardar
+            </button>
+
+            <a th:href="@{/torneo/lista}" class="btn btn-secondary">
+                Volver
+            </a>
+
+        </form>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+    th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
+
+<head>
+    <title>Listado de inscripciones</title>
+</head>
+
+<body>
+
+    <main class="container py-4">
+
+        <h1>Inscripciones</h1>
+
+        <h3 th:text="${torneo.nombre}"></h3>
+
+        <div th:if="${mensaje}" class="alert alert-success"
+            th:text="${mensaje}">
+        </div>
+
+        <div th:if="${error}" class="alert alert-danger"
+            th:text="${error}">
+        </div>
+
+        <p>
+            Participantes inscritos:
+            <strong th:text="${participantes}"></strong>
+            /
+            <strong th:text="${torneo.maxParticipantes}"></strong>
+        </p>
+
+        <a th:if="${torneo.estado.name() == 'ABIERTO'
+            and participantes < torneo.maxParticipantes}"
+            th:href="@{/inscripcion/nueva/{id}(id=${torneo.idTorneo})}"
+            class="btn btn-primary mb-3">
+            Nueva inscripción
+        </a>
+
+        <a th:href="@{/torneo/lista}"
+            class="btn btn-secondary mb-3">
+            Volver
+        </a>
+
+        <div class="table-responsive">
+
+            <table class="table table-striped table-bordered align-middle">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Apellidos</th>
+                        <th>Fecha de inscripción</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="inscripcion : ${inscripciones}">
+
+                        <td th:text="${inscripcion.idInscripcion}"></td>
+
+                        <td th:text="${inscripcion.usuario.nombre}"></td>
+
+                        <td th:text="${inscripcion.usuario.apellidos}"></td>
+
+                        <td th:text="${#temporals.format(
+                            inscripcion.fechaInscripcion, 'dd/MM/yyyy HH:mm')}">
+                        </td>
+
+                        <td th:text="${inscripcion.estado}"></td>
+
+                        <td>
+
+                            <div th:if="${inscripcion.estado.name() == 'ACTIVA'
+                                and torneo.estado.name() == 'ABIERTO'}">
+
+                                <div th:replace="~{fragments/confirmacion :: boton(
+                                    @{/inscripcion/cancelar/{id}(id=${inscripcion.idInscripcion})},
+                                    '¿Seguro que quieres cancelar esta inscripción?',
+                                    'Cancelar',
+                                    'btn btn-danger btn-sm')}">
+                                </div>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    <tr th:if="${inscripciones.isEmpty()}">
+                        <td colspan="6" class="text-center">
+                            No hay inscripciones
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Paginacion -->
+        <div class="d-flex justify-content-center align-items-center gap-3"
+            th:if="${inscripciones.totalPages > 0}">
+
+            <a th:if="${inscripciones.hasPrevious()}"
+                th:href="@{/inscripcion/lista/{id}(
+                    id=${torneo.idTorneo}, pagina=${pagina - 1})}"
+                class="btn btn-outline-primary">
+                Anterior
+            </a>
+
+            <span th:text="|Página ${pagina + 1} de ${inscripciones.totalPages}|">
+            </span>
+
+            <a th:if="${inscripciones.hasNext()}"
+                th:href="@{/inscripcion/lista/{id}(
+                    id=${torneo.idTorneo}, pagina=${pagina + 1})}"
+                class="btn btn-outline-primary">
+                Siguiente
+            </a>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
