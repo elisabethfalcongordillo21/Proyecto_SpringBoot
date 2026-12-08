@@ -8,11 +8,10 @@ import com._daw.proyecto.torneos.enums.EstadoPartido;
 
 @Entity
 @Table(
-    name = "partidos_torneo",
+    name = "partido_torneo",
     uniqueConstraints = {
         @UniqueConstraint(
-            columnNames = {"id_torneo", "ronda", "posicion"}
-        )
+            columnNames = {"id_torneo", "ronda", "posicion"})
     }
 )
 @Getter
