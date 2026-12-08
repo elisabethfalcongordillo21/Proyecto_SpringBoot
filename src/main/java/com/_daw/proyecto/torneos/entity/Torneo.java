@@ -8,8 +8,7 @@ import java.util.List;
 
 import com._daw.proyecto.torneos.enums.EstadoTorneo;
 import com._daw.proyecto.seguridad.model.Usuario;
-import com._daw.proyecto.datos.entity.Juego;
-
+import com._daw.proyecto.datos.model.Juego;
 @Entity
 @Table(name = "torneo")
 @Getter

@@ -22,32 +22,74 @@
 
             <input type="hidden" th:field="*{idTorneo}">
 
+            <!-- Nombre -->
             <div class="mb-3">
+
                 <label class="form-label">Nombre</label>
+
                 <input type="text" th:field="*{nombre}"
                     class="form-control" required>
+
             </div>
 
+            <!-- Descripcion -->
             <div class="mb-3">
+
                 <label class="form-label">Descripción</label>
+
                 <textarea th:field="*{descripcion}"
                     class="form-control" rows="4">
                 </textarea>
+
             </div>
 
+            <!-- Juego -->
             <div class="mb-3">
+
+                <label class="form-label">Juego</label>
+
+                <select th:field="*{juego}"
+                    class="form-select" required>
+
+                    <option value="">Selecciona un juego</option>
+
+                    <option th:each="juego : ${juegos}"
+                        th:value="${juego.id}"
+                        th:text="${juego.nombre}">
+                    </option>
+
+                </select>
+
+                <small th:if="${juegos.isEmpty()}"
+                    class="text-danger">
+                    No hay juegos registrados.
+                </small>
+
+            </div>
+
+            <!-- Fecha de inicio -->
+            <div class="mb-3">
+
                 <label class="form-label">Fecha de inicio</label>
+
                 <input type="date" th:field="*{fechaInicio}"
                     class="form-control" required>
+
             </div>
 
+            <!-- Fecha de fin -->
             <div class="mb-3">
+
                 <label class="form-label">Fecha de fin</label>
+
                 <input type="date" th:field="*{fechaFin}"
                     class="form-control" required>
+
             </div>
 
+            <!-- Participantes -->
             <div class="mb-3">
+
                 <label class="form-label">Máximo de participantes</label>
 
                 <input type="number" th:field="*{maxParticipantes}"
@@ -57,25 +99,33 @@
                     Para la eliminación directa se necesitan
                     2, 4, 8, 16, 32... participantes inscritos.
                 </small>
+
             </div>
 
+            <!-- Estado -->
             <div class="mb-3">
+
                 <label class="form-label">Estado</label>
 
-                <select th:field="*{estado}" class="form-select" required>
+                <select th:field="*{estado}"
+                    class="form-select" required>
 
                     <option th:each="e : ${estados}"
-                        th:value="${e}" th:text="${e}">
+                        th:value="${e}"
+                        th:text="${e}">
                     </option>
 
                 </select>
+
             </div>
 
-            <button type="submit" class="btn btn-success">
+            <button type="submit" class="btn btn-success"
+                th:disabled="${juegos.isEmpty()}">
                 Guardar
             </button>
 
-            <a th:href="@{/torneo/lista}" class="btn btn-secondary">
+            <a th:href="@{/torneo/lista}"
+                class="btn btn-secondary">
                 Volver
             </a>
 

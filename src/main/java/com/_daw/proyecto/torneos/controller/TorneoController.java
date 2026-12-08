@@ -11,6 +11,7 @@ import org.springframework.data.domain.PageRequest;
 import com._daw.proyecto.torneos.entity.Torneo;
 import com._daw.proyecto.torneos.enums.EstadoTorneo;
 import com._daw.proyecto.torneos.service.TorneoService;
+import com._daw.proyecto.datos.repository.JuegoRepository;
 
 @Controller
 @RequestMapping("/torneo")
@@ -18,6 +19,9 @@ public class TorneoController {
 
     @Autowired
     private TorneoService torneoService;
+
+    @Autowired
+    private JuegoRepository juegoRepository;
 
     // Listar y buscar torneos
     @GetMapping("/lista")
@@ -49,7 +53,7 @@ public class TorneoController {
         model.addAttribute("estado", estado);
         model.addAttribute("pagina", pagina);
 
-        return "torneos/lista";
+        return "torneo/lista";
     }
 
     // Mostrar formulario de creacion
@@ -58,8 +62,9 @@ public class TorneoController {
 
         model.addAttribute("torneo", new Torneo());
         model.addAttribute("estados", EstadoTorneo.values());
+        model.addAttribute("juegos", juegoRepository.findAll());
 
-        return "torneos/formulario";
+        return "torneo/formulario";
     }
 
     // Mostrar formulario de modificacion
@@ -72,13 +77,14 @@ public class TorneoController {
 
         if (torneo == null) {
             ra.addFlashAttribute("error", "El torneo no existe");
-            return "redirect:/torneos/lista";
+            return "redirect:/torneo/lista";
         }
 
         model.addAttribute("torneo", torneo);
         model.addAttribute("estados", EstadoTorneo.values());
+        model.addAttribute("juegos", juegoRepository.findAll());
 
-        return "torneos/formulario";
+        return "torneo/formulario";
     }
 
     // Guardar torneo
@@ -87,20 +93,25 @@ public class TorneoController {
                           Model model,
                           RedirectAttributes ra) {
 
-        Torneo resultado = torneoService.guardarTorneo(torneo);
+        Torneo resultado = null;
+
+        if (torneo.getJuego() != null) {
+            resultado = torneoService.guardarTorneo(torneo);
+        }
 
         if (resultado == null) {
 
             model.addAttribute("torneo", torneo);
             model.addAttribute("estados", EstadoTorneo.values());
+            model.addAttribute("juegos", juegoRepository.findAll());
             model.addAttribute("error", "Revisa los datos del torneo");
 
-            return "torneos/formulario";
+            return "torneo/formulario";
         }
 
         ra.addFlashAttribute("mensaje", "Torneo guardado correctamente");
 
-        return "redirect:/torneos/lista";
+        return "redirect:/torneo/lista";
     }
 
     // Eliminar torneo
@@ -114,7 +125,7 @@ public class TorneoController {
             ra.addFlashAttribute("error", "No se puede eliminar el torneo");
         }
 
-        return "redirect:/torneos/lista";
+        return "redirect:/torneo/lista";
     }
 
     // Cancelar torneo
@@ -128,7 +139,7 @@ public class TorneoController {
             ra.addFlashAttribute("error", "No se puede cancelar el torneo");
         }
 
-        return "redirect:/torneos/lista";
+        return "redirect:/torneo/lista";
     }
 
     // Cerrar las inscripciones
@@ -142,14 +153,17 @@ public class TorneoController {
             torneo.getEstado() == EstadoTorneo.ABIERTO) {
 
             torneo.setEstado(EstadoTorneo.CERRADO);
-            torneoService.guardarTorneo(torneo);
 
-            ra.addFlashAttribute("mensaje", "Inscripciones cerradas");
+            if (torneoService.guardarTorneo(torneo) != null) {
+                ra.addFlashAttribute("mensaje", "Inscripciones cerradas");
+            } else {
+                ra.addFlashAttribute("error", "No se ha podido cerrar el torneo");
+            }
 
         } else {
             ra.addFlashAttribute("error", "No se pueden cerrar las inscripciones");
         }
 
-        return "redirect:/torneos/lista";
+        return "redirect:/torneo/lista";
     }
 }
