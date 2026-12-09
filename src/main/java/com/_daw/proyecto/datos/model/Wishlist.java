@@ -8,6 +8,8 @@ import lombok.Setter;
 
 import java.time.LocalDateTime;
 
+import org.hibernate.annotations.CreationTimestamp;
+
 @Entity
 @Table(name = "wishlist",
        uniqueConstraints = @UniqueConstraint(columnNames = {"id_usuario", "id_juego"}))
@@ -29,9 +31,10 @@ public class Wishlist {
     @JoinColumn(name = "id_juego", nullable = false)
     private Juego juego;
 
-    @Column(name = "fecha_creacion", nullable = false)
-    private LocalDateTime fechaCreacion = LocalDateTime.now();
-
+    @CreationTimestamp
+    @Column(name = "fecha_creacion", nullable = false, updatable = false)
+    private LocalDateTime fechaCreacion;
+    
     @Column(name = "notificar_ofertas", nullable = false)
     private boolean notificarOfertas = true;
 }

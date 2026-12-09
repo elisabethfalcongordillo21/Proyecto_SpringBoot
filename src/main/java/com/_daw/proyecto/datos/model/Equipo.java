@@ -38,4 +38,9 @@ public class Equipo {
 
     @OneToMany(mappedBy = "equipo", fetch = FetchType.LAZY)
     private List<Jugador> jugadores = new ArrayList<>();
+
+    public void addJugador(Jugador jugador) {
+    jugadores.add(jugador);
+    jugador.setEquipo(this);
+    }
 }
