@@ -30,4 +30,23 @@ public class PandaScoreDtos {
     public record VideogameDto(Long id, String name, String slug) {}
 
     public record ImportResult(int equipos, int jugadores, int omitidos) {}
+
+        @JsonIgnoreProperties(ignoreUnknown = true)
+    public record MatchDto(
+            Long id,
+            String status,
+            @JsonProperty("scheduled_at") String scheduledAt,
+            @JsonProperty("begin_at") String beginAt,
+            @JsonProperty("winner_id") Long winnerId,
+            VideogameDto videogame,
+            List<OpponentDto> opponents,
+            List<ResultDto> results) {}
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record OpponentDto(TeamDto opponent) {}
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record ResultDto(Integer score, @JsonProperty("team_id") Long teamId) {}
+
+    public record PartidosResult(int partidos, int omitidos) {}
 }

@@ -46,5 +46,7 @@ public class PartidoReal {
     private Integer puntuacion2;
 
     // not_started, running, finished, canceled...
-    private String estado;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private EstadoPartido estado = EstadoPartido.NO_INICIADO;
 }
