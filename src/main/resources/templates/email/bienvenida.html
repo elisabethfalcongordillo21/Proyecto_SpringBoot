@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Correo de bienvenida</title>
+</head>
+<body style="background-color: #f4f4f4; font-family: Arial, sans-serif; padding: 20px;">
+
+    <div style="max-width: 600px; margin: auto; background-color: white; border-radius: 10px; overflow: hidden;">
+
+        <!-- Cabecera -->
+        <div style="background-color: #212529; color: white; padding: 25px; text-align: center;">
+            <h1>¡Bienvenido!</h1>
+        </div>
+
+        <!-- Contenido -->
+        <div style="padding: 30px;">
+
+            <h2>Hola, <span th:text="${nombre}">Usuario</span></h2>
+
+            <p>Gracias por registrarte en nuestra plataforma.</p>
+
+            <p>A partir de ahora podrás disfrutar de todas nuestras funcionalidades:</p>
+
+            <ul>
+                <li>Consultar los torneos disponibles.</li>
+                <li>Inscribirte en competiciones.</li>
+                <li>Consultar los resultados de los partidos.</li>
+                <li>Descubrir videojuegos y ofertas.</li>
+            </ul>
+
+            <p>¡Esperamos que disfrutes de la experiencia!</p>
+
+            <p>Un saludo,<br>El equipo de la plataforma.</p>
+
+        </div>
+
+        <!-- Pie de pagina -->
+        <div style="background-color: #212529; color: white; padding: 15px; text-align: center;">
+            <p>Este correo se ha generado automáticamente.</p>
+        </div>
+
+    </div>
+
+</body>
+</html>
