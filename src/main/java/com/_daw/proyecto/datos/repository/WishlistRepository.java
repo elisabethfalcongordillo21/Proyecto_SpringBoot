@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Optional;
 
 public interface WishlistRepository extends JpaRepository<Wishlist, Long> {
-    Page<Wishlist> findByUsuarioId(Long usuarioId, Pageable pageable);
-    Optional<Wishlist> findByUsuarioIdAndJuegoId(Long usuarioId, Long juegoId);
+    Page<Wishlist> findByUsuarioIdUsuario(Long idUsuario, Pageable pageable);
+    Optional<Wishlist> findByUsuarioIdUsuarioAndJuegoId(Long idUsuario, Long juegoId);
     List<Wishlist> findByJuegoIdAndNotificarOfertasTrue(Long juegoId);
 }
