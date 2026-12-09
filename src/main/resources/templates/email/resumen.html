@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Resumen semanal</title>
+</head>
+<body style="background-color: #f4f4f4; font-family: Arial, sans-serif; padding: 20px;">
+
+    <div style="max-width: 600px; margin: auto; background-color: white; border-radius: 10px; overflow: hidden;">
+
+        <!-- Cabecera -->
+        <div style="background-color: #212529; color: white; padding: 25px; text-align: center;">
+            <h1>Resumen semanal de torneos</h1>
+        </div>
+
+        <!-- Contenido -->
+        <div style="padding: 30px;">
+
+            <h2>Hola, <span th:text="${nombre}">Usuario</span></h2>
+
+            <p>Te presentamos los torneos disponibles en nuestra plataforma.</p>
+
+            <div th:if="${#lists.isEmpty(torneos)}">
+                <p>Actualmente no hay torneos disponibles.</p>
+            </div>
+
+            <div th:each="torneo : ${torneos}"
+                 style="border: 1px solid #dddddd; border-radius: 5px; padding: 15px; margin-bottom: 15px;">
+
+                <h3 th:text="${torneo.nombre}">Nombre del torneo</h3>
+
+                <p>
+                    <strong>Juego:</strong>
+                    <span th:text="${torneo.juego.nombre}"></span>
+                </p>
+
+                <p>
+                    <strong>Fecha de inicio:</strong>
+                    <span th:text="${torneo.fechaInicio}"></span>
+                </p>
+
+                <p>
+                    <strong>Fecha de finalización:</strong>
+                    <span th:text="${torneo.fechaFin}"></span>
+                </p>
+
+                <p>
+                    <strong>Máximo de participantes:</strong>
+                    <span th:text="${torneo.maxParticipantes}"></span>
+                </p>
+
+                <p>
+                    <strong>Estado:</strong>
+                    <span th:text="${torneo.estado}"></span>
+                </p>
+
+            </div>
+
+            <p>¡No pierdas la oportunidad de participar!</p>
+
+            <p>Un saludo,<br>El equipo de la plataforma.</p>
+
+        </div>
+
+        <!-- Pie de pagina -->
+        <div style="background-color: #212529; color: white; padding: 15px; text-align: center;">
+            <p>Este correo se ha generado automáticamente.</p>
+        </div>
+
+    </div>
+
+</body>
+</html>
