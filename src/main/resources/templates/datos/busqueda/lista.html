@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Búsqueda avanzada · Proyecto</title>
+</head>
+<body>
+<main class="container py-4">
+    <h1 class="h3 mb-4">Búsqueda avanzada de partidos</h1>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <form th:action="@{/buscar}" method="get" class="row g-3">
+                <div class="col-12 col-md-6">
+                    <label for="texto" class="form-label">Equipo</label>
+                    <input id="texto" type="text" name="texto" th:value="${texto}"
+                           class="form-control" placeholder="Nombre del equipo">
+                </div>
+                <div class="col-12 col-md-3">
+                    <label for="juegoId" class="form-label">Juego</label>
+                    <select id="juegoId" name="juegoId" class="form-select">
+                        <option value="">Todos los juegos</option>
+                        <option th:each="juego : ${juegos}" th:value="${juego.id}"
+                                th:text="${juego.nombre}"
+                                th:selected="${juegoId != null and juegoId == juego.id}"></option>
+                    </select>
+                </div>
+                <div class="col-12 col-md-3">
+                    <label for="estado" class="form-label">Estado</label>
+                    <select id="estado" name="estado" class="form-select">
+                        <option value="">Todos los estados</option>
+                        <option th:each="valor : ${estados}" th:value="${valor}"
+                                th:text="${valor}"
+                                th:selected="${estado != null and estado == valor}"></option>
+                    </select>
+                </div>
+                <div class="col-12 col-md-3">
+                    <label for="desde" class="form-label">Desde</label>
+                    <input id="desde" type="date" name="desde" th:value="${desde}" class="form-control">
+                </div>
+                <div class="col-12 col-md-3">
+                    <label for="hasta" class="form-label">Hasta</label>
+                    <input id="hasta" type="date" name="hasta" th:value="${hasta}" class="form-control">
+                </div>
+                <div class="col-12 col-md-6 d-flex align-items-end gap-2">
+                    <button type="submit" class="btn btn-primary">Buscar</button>
+                    <a th:href="@{/buscar}" class="btn btn-outline-secondary">Limpiar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <p class="text-secondary" th:text="${pagina.totalElements} + ' partido(s) encontrado(s)'">0 partidos</p>
+    <p th:if="${pagina.empty}" class="text-center text-secondary py-5">
+        No hay partidos que coincidan con los filtros.
+    </p>
+
+    <div class="table-responsive" th:unless="${pagina.empty}">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr><th>Fecha</th><th>Juego</th><th>Partido</th><th>Resultado</th><th>Estado</th></tr>
+            </thead>
+            <tbody>
+                <tr th:each="p : ${pagina.content}">
+                    <td th:text="${p.fechaPartido != null} ? ${#temporals.format(p.fechaPartido, 'dd/MM/yyyy HH:mm')} : '-'">-</td>
+                    <td th:text="${p.juego.nombre}">Juego</td>
+                    <td>
+                        <span th:text="${p.equipo1 != null} ? ${p.equipo1.nombre} : 'Por determinar'"></span>
+                        <span class="text-secondary"> vs </span>
+                        <span th:text="${p.equipo2 != null} ? ${p.equipo2.nombre} : 'Por determinar'"></span>
+                    </td>
+                    <td th:text="${p.puntuacion1 != null} ? ${p.puntuacion1} + ' - ' + ${p.puntuacion2} : '-'">-</td>
+                    <td><span class="badge text-bg-secondary" th:text="${p.estado}"></span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <nav class="mt-4" th:if="${pagina.totalPages > 1}">
+        <ul class="pagination">
+            <li class="page-item" th:classappend="${pagina.first} ? 'disabled'">
+                <a class="page-link"
+                   th:href="@{/buscar(texto=${texto}, juegoId=${juegoId}, estado=${estado}, desde=${desde}, hasta=${hasta}, pagina=${pagina.number - 1})}">Anterior</a>
+            </li>
+            <li class="page-item disabled">
+                <span class="page-link" th:text="${pagina.number + 1} + ' de ' + ${pagina.totalPages}"></span>
+            </li>
+            <li class="page-item" th:classappend="${pagina.last} ? 'disabled'">
+                <a class="page-link"
+                   th:href="@{/buscar(texto=${texto}, juegoId=${juegoId}, estado=${estado}, desde=${desde}, hasta=${hasta}, pagina=${pagina.number + 1})}">Siguiente</a>
+            </li>
+        </ul>
+    </nav>
+</main>
+</body>
+</html>
