@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Mi wishlist · Proyecto</title>
+</head>
+<body>
+<main class="container py-4">
+    <div class="d-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0">Mi wishlist</h1>
+        <span class="badge text-bg-primary" th:text="${pagina.totalElements} + ' juegos'">0 juegos</span>
+    </div>
+
+    <div th:if="${mensaje}" class="alert alert-success alert-dismissible fade show" role="alert">
+        <span th:text="${mensaje}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h2 class="h5 card-title">Añadir un juego</h2>
+            <form th:action="@{/wishlist/agregar}" method="post" class="row g-2 align-items-end">
+                <div class="col-12 col-md-7">
+                    <label for="juegoId" class="form-label">Juego</label>
+                    <select id="juegoId" name="juegoId" class="form-select" required>
+                        <option value="" selected disabled>Selecciona un juego</option>
+                        <option th:each="juego : ${juegos}"
+                                th:value="${juego.id}"
+                                th:text="${juego.nombre}"></option>
+                    </select>
+                </div>
+                <div class="col-12 col-md-3">
+                    <div class="form-check mt-md-4">
+                        <input class="form-check-input" type="checkbox" id="notificarOfertas" name="notificarOfertas" value="true">
+                        <label class="form-check-label" for="notificarOfertas">Avisarme de ofertas</label>
+                    </div>
+                </div>
+                <div class="col-12 col-md-2">
+                    <button type="submit" class="btn btn-primary w-100">Añadir</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <p th:if="${pagina.empty}" class="text-center text-secondary py-5">
+        Tu wishlist está vacía. Añade tu primer juego con el formulario anterior.
+    </p>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3" th:unless="${pagina.empty}">
+        <div class="col" th:each="item : ${pagina.content}">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 class="h5 card-title" th:text="${item.juego.nombre}">Juego</h2>
+                    <p class="text-secondary small mb-3"
+                       th:text="${item.fechaCreacion != null} ? 'Añadido el ' + ${#temporals.format(item.fechaCreacion, 'dd/MM/yyyy')} : ''"></p>
+
+                    <form th:action="@{/wishlist/{id}/notificaciones(id=${item.id})}" method="post" class="mb-3">
+                        <input type="hidden" name="notificarOfertas" value="false">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" role="switch"
+                                   th:id="'notificar-' + ${item.id}" name="notificarOfertas"
+                                   value="true" th:checked="${item.notificarOfertas}"
+                                   onchange="this.form.submit()">
+                            <label class="form-check-label" th:for="'notificar-' + ${item.id}">
+                                Avisos de ofertas
+                            </label>
+                        </div>
+                    </form>
+
+                    <div th:replace="~{fragments/confirmacion :: boton(
+                        @{/wishlist/{id}/eliminar(id=${item.id})},
+                        '¿Quieres eliminar este juego de tu wishlist?',
+                        'Eliminar',
+                        'btn btn-outline-danger btn-sm')}" ></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="mt-4" th:if="${pagina.totalPages > 1}">
+        <ul class="pagination">
+            <li class="page-item" th:classappend="${pagina.first} ? 'disabled'">
+                <a class="page-link" th:href="@{/wishlist(pagina=${pagina.number - 1})}">Anterior</a>
+            </li>
+            <li class="page-item disabled">
+                <span class="page-link" th:text="${pagina.number + 1} + ' de ' + ${pagina.totalPages}"></span>
+            </li>
+            <li class="page-item" th:classappend="${pagina.last} ? 'disabled'">
+                <a class="page-link" th:href="@{/wishlist(pagina=${pagina.number + 1})}">Siguiente</a>
+            </li>
+        </ul>
+    </nav>
+</main>
+</body>
+</html>
