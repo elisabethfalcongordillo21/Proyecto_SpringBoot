@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${equipo.nombre}">Equipo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container py-4">
+    <a th:href="@{/equipos}">&larr; Volver a equipos</a>
+
+    <div class="d-flex align-items-center gap-3 my-3">
+        <img th:if="${equipo.imagen != null}" th:src="${equipo.imagen}" alt="" style="max-height:80px;">
+        <div>
+            <h1 class="mb-0" th:text="${equipo.nombre}">Equipo</h1>
+            <p class="text-muted mb-0">
+                <span th:text="${equipo.juego.nombre}">Juego</span>
+                <span th:if="${equipo.siglas != null}" th:text="' · ' + ${equipo.siglas}"></span>
+                <span th:if="${equipo.pais != null}" th:text="' · ' + ${equipo.pais}"></span>
+            </p>
+        </div>
+    </div>
+
+    <h2 class="h4 mt-4">Jugadores</h2>
+    <p th:if="${#lists.isEmpty(jugadores)}" class="text-muted">No hay jugadores registrados.</p>
+    <div class="table-responsive" th:unless="${#lists.isEmpty(jugadores)}">
+        <table class="table table-sm align-middle">
+            <thead><tr><th>Alias</th><th>Nombre</th><th>Nacionalidad</th></tr></thead>
+            <tbody>
+            <tr th:each="j : ${jugadores}">
+                <td th:text="${j.alias}"></td>
+                <td th:text="${j.nombre}"></td>
+                <td th:text="${j.nacionalidad}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2 class="h4 mt-4">Partidos</h2>
+    <p th:if="${partidos.empty}" class="text-muted">No hay partidos registrados.</p>
+    <div class="table-responsive" th:unless="${partidos.empty}">
+        <table class="table table-sm align-middle">
+            <thead><tr><th>Fecha</th><th>Partido</th><th>Resultado</th><th>Estado</th></tr></thead>
+            <tbody>
+            <tr th:each="p : ${partidos.content}">
+                <td th:text="${p.fechaPartido != null} ? ${#temporals.format(p.fechaPartido, 'dd/MM/yyyy HH:mm')} : '-'"></td>
+                <td th:text="${p.equipo1.nombre} + ' vs ' + ${p.equipo2.nombre}"></td>
+                <td th:text="${p.puntuacion1 != null} ? ${p.puntuacion1} + ' - ' + ${p.puntuacion2} : '-'"></td>
+                <td th:text="${p.estado}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <nav th:if="${partidos.totalPages > 1}">
+        <ul class="pagination pagination-sm">
+            <li class="page-item" th:classappend="${partidos.first} ? 'disabled'">
+                <a class="page-link" th:href="@{/equipos/{id}(id=${equipo.id}, pagina=${partidos.number - 1})}">Anterior</a>
+            </li>
+            <li class="page-item disabled">
+                <span class="page-link" th:text="${partidos.number + 1} + ' de ' + ${partidos.totalPages}"></span>
+            </li>
+            <li class="page-item" th:classappend="${partidos.last} ? 'disabled'">
+                <a class="page-link" th:href="@{/equipos/{id}(id=${equipo.id}, pagina=${partidos.number + 1})}">Siguiente</a>
+            </li>
+        </ul>
+    </nav>
+</div>
+</body>
+</html>
