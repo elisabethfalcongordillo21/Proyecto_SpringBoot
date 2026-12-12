@@ -2,6 +2,9 @@ package com._daw.proyecto.datos.controller;
 
 import com._daw.proyecto.datos.service.EquipoService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -18,20 +21,21 @@ public class EquipoController {
 
     @GetMapping
     public String listar(@RequestParam(defaultValue = "") String texto,
-                         @RequestParam(defaultValue = "0") int pagina,
+                         @PageableDefault(size = 12, sort = "nombre") Pageable pageable,
                          Model model) {
-        model.addAttribute("pagina", equipoService.listar(texto, pagina, 12));
+        model.addAttribute("pagina", equipoService.listar(texto, pageable));
         model.addAttribute("texto", texto);
         return "datos/equipos/lista";
     }
 
     @GetMapping("/{id}")
     public String ficha(@PathVariable Long id,
-                        @RequestParam(defaultValue = "0") int pagina,
+                        @Qualifier("jugadores") @PageableDefault(size = 10, sort = "alias") Pageable jugadoresPageable,
+                        @Qualifier("partidos") @PageableDefault(size = 5, sort = "fechaPartido", direction = org.springframework.data.domain.Sort.Direction.DESC) Pageable partidosPageable,
                         Model model) {
         model.addAttribute("equipo", equipoService.obtener(id));
-        model.addAttribute("jugadores", equipoService.jugadoresDe(id));
-        model.addAttribute("partidos", equipoService.partidosDe(id, pagina, 5));
+        model.addAttribute("jugadores", equipoService.jugadoresDe(id, jugadoresPageable));
+        model.addAttribute("partidos", equipoService.partidosDe(id, partidosPageable));
         return "datos/equipos/ficha";
     }
 }

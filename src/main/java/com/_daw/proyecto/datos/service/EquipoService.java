@@ -9,12 +9,9 @@ import com._daw.proyecto.datos.repository.JugadorRepository;
 import com._daw.proyecto.datos.repository.PartidoRealRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Sort;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -25,8 +22,7 @@ public class EquipoService {
     private final JugadorRepository jugadorRepository;
     private final PartidoRealRepository partidoRepository;
 
-    public Page<Equipo> listar(String texto, int pagina, int tamano) {
-        PageRequest pageable = PageRequest.of(pagina, tamano, Sort.by("nombre"));
+    public Page<Equipo> listar(String texto, Pageable pageable) {
         return equipoRepository.findByNombreContainingIgnoreCase(texto == null ? "" : texto.trim(), pageable);
     }
 
@@ -35,12 +31,12 @@ public class EquipoService {
                 .orElseThrow(() -> new NotFoundException("Equipo no encontrado"));
     }
 
-    public List<Jugador> jugadoresDe(Long equipoId) {
-        return jugadorRepository.findByEquipoIdOrderByAliasAsc(equipoId);
+    public Page<Jugador> jugadoresDe(Long equipoId, Pageable pageable) {
+        return jugadorRepository.findByEquipoId(equipoId, pageable);
     }
 
-    public Page<PartidoReal> partidosDe(Long equipoId, int pagina, int tamano) {
+    public Page<PartidoReal> partidosDe(Long equipoId, Pageable pageable) {
         return partidoRepository.findByEquipo1IdOrEquipo2IdOrderByFechaPartidoDesc(
-                equipoId, equipoId, PageRequest.of(pagina, tamano));
+                equipoId, equipoId, pageable);
     }
 }

@@ -40,13 +40,13 @@
     <nav class="mt-4" th:if="${pagina.totalPages > 1}">
         <ul class="pagination">
             <li class="page-item" th:classappend="${pagina.first} ? 'disabled'">
-                <a class="page-link" th:href="@{/equipos(texto=${texto}, pagina=${pagina.number - 1})}">Anterior</a>
+                <a class="page-link" th:href="@{/equipos(texto=${texto}, page=${pagina.number - 1})}">Anterior</a>
             </li>
             <li class="page-item disabled">
                 <span class="page-link" th:text="${pagina.number + 1} + ' de ' + ${pagina.totalPages}">1 de 1</span>
             </li>
             <li class="page-item" th:classappend="${pagina.last} ? 'disabled'">
-                <a class="page-link" th:href="@{/equipos(texto=${texto}, pagina=${pagina.number + 1})}">Siguiente</a>
+                <a class="page-link" th:href="@{/equipos(texto=${texto}, page=${pagina.number + 1})}">Siguiente</a>
             </li>
         </ul>
     </nav>

@@ -9,7 +9,7 @@ import com._daw.proyecto.seguridad.model.Usuario;
 import com._daw.proyecto.seguridad.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -27,10 +27,8 @@ public class WishlistService {
     private final UsuarioRepository usuarioRepository;
     private final JuegoRepository juegoRepository;
 
-    public Page<Wishlist> listar(int pagina, int tamano) {
+    public Page<Wishlist> listar(Pageable pageable) {
         Usuario usuario = obtenerUsuarioDev();
-        PageRequest pageable = PageRequest.of(pagina, tamano,
-                Sort.by(Sort.Direction.DESC, "fechaCreacion"));
         return wishlistRepository.findByUsuarioIdUsuario(usuario.getIdUsuario(), pageable);
     }
 

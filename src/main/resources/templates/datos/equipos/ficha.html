@@ -23,12 +23,12 @@
     </div>
 
     <h2 class="h4 mt-4">Jugadores</h2>
-    <p th:if="${#lists.isEmpty(jugadores)}" class="text-muted">No hay jugadores registrados.</p>
-    <div class="table-responsive" th:unless="${#lists.isEmpty(jugadores)}">
+    <p th:if="${jugadores.empty}" class="text-muted">No hay jugadores registrados.</p>
+    <div class="table-responsive" th:unless="${jugadores.empty}">
         <table class="table table-sm align-middle">
             <thead><tr><th>Alias</th><th>Nombre</th><th>Nacionalidad</th></tr></thead>
             <tbody>
-            <tr th:each="j : ${jugadores}">
+            <tr th:each="j : ${jugadores.content}">
                 <td th:text="${j.alias}"></td>
                 <td th:text="${j.nombre}"></td>
                 <td th:text="${j.nacionalidad}"></td>
@@ -36,6 +36,20 @@
             </tbody>
         </table>
     </div>
+
+    <nav th:if="${jugadores.totalPages > 1}" class="mt-2">
+        <ul class="pagination pagination-sm">
+            <li class="page-item" th:classappend="${jugadores.first} ? 'disabled'">
+                <a class="page-link" th:href="@{/equipos/{id}(id=${equipo.id}, jugadores_page=${jugadores.number - 1})}">Anterior</a>
+            </li>
+            <li class="page-item disabled">
+                <span class="page-link" th:text="${jugadores.number + 1} + ' de ' + ${jugadores.totalPages}"></span>
+            </li>
+            <li class="page-item" th:classappend="${jugadores.last} ? 'disabled'">
+                <a class="page-link" th:href="@{/equipos/{id}(id=${equipo.id}, jugadores_page=${jugadores.number + 1})}">Siguiente</a>
+            </li>
+        </ul>
+    </nav>
 
     <h2 class="h4 mt-4">Partidos</h2>
     <p th:if="${partidos.empty}" class="text-muted">No hay partidos registrados.</p>
@@ -56,13 +70,13 @@
     <nav th:if="${partidos.totalPages > 1}">
         <ul class="pagination pagination-sm">
             <li class="page-item" th:classappend="${partidos.first} ? 'disabled'">
-                <a class="page-link" th:href="@{/equipos/{id}(id=${equipo.id}, pagina=${partidos.number - 1})}">Anterior</a>
+                <a class="page-link" th:href="@{/equipos/{id}(id=${equipo.id}, partidos_page=${partidos.number - 1})}">Anterior</a>
             </li>
             <li class="page-item disabled">
                 <span class="page-link" th:text="${partidos.number + 1} + ' de ' + ${partidos.totalPages}"></span>
             </li>
             <li class="page-item" th:classappend="${partidos.last} ? 'disabled'">
-                <a class="page-link" th:href="@{/equipos/{id}(id=${equipo.id}, pagina=${partidos.number + 1})}">Siguiente</a>
+                <a class="page-link" th:href="@{/equipos/{id}(id=${equipo.id}, partidos_page=${partidos.number + 1})}">Siguiente</a>
             </li>
         </ul>
     </nav>
