@@ -49,4 +49,24 @@ public class PandaScoreDtos {
     public record ResultDto(Integer score, @JsonProperty("team_id") Long teamId) {}
 
     public record PartidosResult(int partidos, int omitidos) {}
+
+        @JsonIgnoreProperties(ignoreUnknown = true)
+    public record DealDto(
+            String title,
+            String internalName,
+            @JsonProperty("dealID") String dealId,
+            @JsonProperty("storeID") String storeId,
+            @JsonProperty("gameID") String gameId,
+            String salePrice,
+            String normalPrice,
+            String savings,
+            String thumb,
+            Long lastChange) {}
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record StoreDto(
+            @JsonProperty("storeID") String storeId,
+            String storeName) {}
+
+    public record OfertasResult(int ofertas, int omitidas) {}
 }
