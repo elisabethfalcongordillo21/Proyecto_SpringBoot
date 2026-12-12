@@ -27,6 +27,12 @@
             Nuevo torneo
         </a>
 
+        <!-- Ver estadisticas -->
+        <a th:href="@{/torneo/estadisticas}"
+            class="btn btn-success mb-3">
+            Ver estadísticas
+        </a>
+
         <!-- Buscador y filtros -->
         <form th:action="@{/torneo/lista}" method="get"
             class="row g-3 mb-4">
@@ -74,7 +80,73 @@
             </div>
 
         </form>
+        <!-- Exportacion PDF -->
+        <div class="card mb-4">
 
+                <div class="card-header bg-dark text-white">
+                    Exportar informe de torneos
+                </div>
+
+                <div class="card-body">
+
+                    <form th:action="@{/torneo/pdf}"
+                        method="get" class="row g-3">
+
+                        <!-- Filtro por videojuego -->
+                        <div class="col-md-4">
+
+                            <label class="form-label">Videojuego</label>
+
+                            <select name="idJuego" class="form-select">
+
+                                <option value="">Todos los videojuegos</option>
+
+                                <option th:each="juego : ${juegos}"
+                                    th:value="${juego.id}"
+                                    th:text="${juego.nombre}">
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- Fecha inicial -->
+                        <div class="col-md-3">
+
+                            <label class="form-label">Desde</label>
+
+                            <input type="date" name="desde"
+                                class="form-control">
+
+                        </div>
+
+                        <!-- Fecha final -->
+                        <div class="col-md-3">
+
+                            <label class="form-label">Hasta</label>
+
+                            <input type="date" name="hasta"
+                                class="form-control">
+
+                        </div>
+
+                        <!-- Boton de descarga -->
+                        <div class="col-md-2 d-flex align-items-end">
+
+                            <button type="submit"
+                                class="btn btn-danger w-100">
+
+                                Exportar PDF
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+        </div>
         <!-- Tabla de torneos -->
         <div class="table-responsive">
 
@@ -126,7 +198,8 @@
                         <td>
 
                             <!-- Editar -->
-                            <a th:href="@{/torneo/editar/{id}(id=${torneo.idTorneo})}"
+                            <a th:if="${torneo.estado.name() == 'ABIERTO'}"
+                                th:href="@{/torneo/editar/{id}(id=${torneo.idTorneo})}"
                                 class="btn btn-warning btn-sm">
                                 Editar
                             </a>

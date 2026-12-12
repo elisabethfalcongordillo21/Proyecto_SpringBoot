@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -54,16 +55,27 @@ public class InscripcionService {
     }
 
     // Inscribir a un usuario
+    @Transactional
     public boolean inscribirUsuario(Long idTorneo, Long idUsuario) {
+
+        // Comprobar los identificadores
+        if (idTorneo == null || idUsuario == null) {
+            return false;
+        }
 
         Torneo torneo = torneoRepository.findById(idTorneo).orElse(null);
         Usuario usuario = usuarioRepository.findById(idUsuario).orElse(null);
 
-        // Comprobar que existen
-        if (torneo == null || usuario == null) {
+        // Comprobar que el usuario esta activo
+        if (!Boolean.TRUE.equals(usuario.getActivo())) {
             return false;
         }
 
+        // Comprobar que la cuenta esta confirmada
+        if (!Boolean.TRUE.equals(usuario.getConfirmado())) {
+            return false;
+        }     
+        
         // Comprobar que el torneo esta abierto
         if (torneo.getEstado() != EstadoTorneo.ABIERTO) {
             return false;
@@ -86,9 +98,12 @@ public class InscripcionService {
             }
 
         } else {
+
             inscripcion = new Inscripcion();
+
         }
 
+        // Guardar o reactivar la inscripcion
         inscripcion.setTorneo(torneo);
         inscripcion.setUsuario(usuario);
         inscripcion.setFechaInscripcion(LocalDateTime.now());
@@ -100,7 +115,12 @@ public class InscripcionService {
     }
 
     // Cancelar una inscripcion
+    @Transactional
     public boolean cancelarInscripcion(Long id) {
+
+        if (id == null) {
+            return false;
+        }
 
         Inscripcion inscripcion = buscarPorId(id);
 
@@ -108,10 +128,12 @@ public class InscripcionService {
             return false;
         }
 
+        // Solo se puede cancelar si el torneo esta abierto
         if (inscripcion.getTorneo().getEstado() != EstadoTorneo.ABIERTO) {
             return false;
         }
 
+        // Comprobar que no esta cancelada
         if (inscripcion.getEstado() == EstadoInscripcion.CANCELADA) {
             return false;
         }

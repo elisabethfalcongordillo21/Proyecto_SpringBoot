@@ -9,6 +9,8 @@ import org.springframework.data.domain.PageRequest;
 
 import com._daw.proyecto.torneos.entity.Torneo;
 import com._daw.proyecto.torneos.entity.PartidoTorneo;
+import com._daw.proyecto.torneos.enums.EstadoPartido;
+import com._daw.proyecto.torneos.enums.EstadoTorneo;
 import com._daw.proyecto.torneos.service.TorneoService;
 import com._daw.proyecto.torneos.service.PartidoTorneoService;
 
@@ -37,6 +39,10 @@ public class PartidoTorneoController {
             return "redirect:/torneo/lista";
         }
 
+        if (pagina < 0) {
+            pagina = 0;
+        }
+
         model.addAttribute("torneo", torneo);
 
         model.addAttribute("partidos",
@@ -57,11 +63,15 @@ public class PartidoTorneoController {
 
         if (partidoService.generarPartidos(idTorneo)) {
 
-            ra.addFlashAttribute("mensaje", "Partidos generados correctamente");
+            ra.addFlashAttribute("mensaje",
+                "Partidos generados correctamente");
 
         } else {
 
-            ra.addFlashAttribute("error", "No se han podido generar los partidos");
+            ra.addFlashAttribute("error",
+                "No se han podido generar los partidos. "
+                + "Comprueba el estado y el numero de participantes.");
+
         }
 
         return "redirect:/partido/lista/" + idTorneo;
@@ -78,6 +88,37 @@ public class PartidoTorneoController {
         if (partido == null) {
             ra.addFlashAttribute("error", "El partido no existe");
             return "redirect:/torneo/lista";
+        }
+
+        Long idTorneo = partido.getTorneo().getIdTorneo();
+
+        // Comprobar el estado del torneo
+        if (partido.getTorneo().getEstado() != EstadoTorneo.EN_CURSO) {
+
+            ra.addFlashAttribute("error",
+                "El torneo no esta en curso");
+
+            return "redirect:/partido/lista/" + idTorneo;
+        }
+
+        // Comprobar el estado del partido
+        if (partido.getEstado() == EstadoPartido.FINALIZADO ||
+            partido.getEstado() == EstadoPartido.CANCELADO) {
+
+            ra.addFlashAttribute("error",
+                "No se puede modificar este partido");
+
+            return "redirect:/partido/lista/" + idTorneo;
+        }
+
+        // Comprobar que tiene ambos participantes
+        if (partido.getParticipante1() == null ||
+            partido.getParticipante2() == null) {
+
+            ra.addFlashAttribute("error",
+                "El partido todavia no tiene ambos participantes");
+
+            return "redirect:/partido/lista/" + idTorneo;
         }
 
         model.addAttribute("partido", partido);
@@ -104,11 +145,15 @@ public class PartidoTorneoController {
 
         if (partidoService.guardarResultado(id, puntos1, puntos2)) {
 
-            ra.addFlashAttribute("mensaje", "Resultado guardado correctamente");
+            ra.addFlashAttribute("mensaje",
+                "Resultado guardado correctamente");
 
         } else {
 
-            ra.addFlashAttribute("error", "El resultado no es valido");
+            ra.addFlashAttribute("error",
+                "El resultado no es valido. "
+                + "No se permiten empates ni puntuaciones negativas.");
+
         }
 
         return "redirect:/partido/lista/" + idTorneo;
@@ -128,6 +173,7 @@ public class PartidoTorneoController {
         }
 
         model.addAttribute("torneo", torneo);
+
         model.addAttribute("partidos",
             partidoService.obtenerCuadro(idTorneo)
         );

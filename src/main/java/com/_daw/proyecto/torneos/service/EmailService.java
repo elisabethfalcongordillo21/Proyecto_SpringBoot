@@ -2,38 +2,65 @@ package com._daw.proyecto.torneos.service;
 
 import com._daw.proyecto.torneos.entity.Torneo;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.mail.javamail.JavaMailSender;
-import org.springframework.mail.javamail.MimeMessageHelper;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestClient;
 import org.thymeleaf.context.Context;
 import org.thymeleaf.spring6.SpringTemplateEngine;
 
-import jakarta.mail.internet.MimeMessage;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.List;
 
 @Service
 public class EmailService {
 
     @Autowired
-    private JavaMailSender mailSender;
-
-    @Autowired
     private SpringTemplateEngine templateEngine;
 
-    // Enviar correos electronicos en HTML
+    @Value("${mailtrap.api.key}")
+    private String apiKey;
+
+    @Value("${mailtrap.api.url}")
+    private String urlApi;
+
+    // Enviar correos electronicos mediante la API de Mailtrap
     public boolean enviarCorreo(String destinatario, String asunto, String contenido) {
 
         try {
-            MimeMessage mensaje = mailSender.createMimeMessage();
 
-            MimeMessageHelper helper = new MimeMessageHelper(mensaje, true, "UTF-8");
+            if (apiKey.isEmpty()) {
+                System.out.println("No se ha configurado la API Key de Mailtrap");
+                return false;
+            }
 
-            helper.setFrom("torneos@example.com");
-            helper.setTo(destinatario);
-            helper.setSubject(asunto);
-            helper.setText(contenido, true);
+            RestClient cliente = RestClient.create();
 
-            mailSender.send(mensaje);
+            // Datos del remitente
+            Map<String, String> remitente = new HashMap<>();
+            remitente.put("email", "torneos@example.com");
+            remitente.put("name", "GameStock");
+
+            // Datos del destinatario
+            Map<String, String> receptor = new HashMap<>();
+            receptor.put("email", destinatario);
+
+            // Contenido del correo
+            Map<String, Object> mensaje = new HashMap<>();
+            mensaje.put("from", remitente);
+            mensaje.put("to", List.of(receptor));
+            mensaje.put("subject", asunto);
+            mensaje.put("html", contenido);
+
+            // Peticion POST a la API de Mailtrap
+            cliente.post()
+                    .uri(urlApi)
+                    .header("Authorization", "Bearer " + apiKey)
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .body(mensaje)
+                    .retrieve()
+                    .toBodilessEntity();
 
             return true;
 

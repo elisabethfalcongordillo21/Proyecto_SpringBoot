@@ -28,7 +28,7 @@
                 <label class="form-label">Nombre</label>
 
                 <input type="text" th:field="*{nombre}"
-                    class="form-control" required>
+                    class="form-control" maxlength="255" required>
 
             </div>
 
@@ -38,7 +38,8 @@
                 <label class="form-label">Descripción</label>
 
                 <textarea th:field="*{descripcion}"
-                    class="form-control" rows="4">
+                    class="form-control" rows="4"
+                    maxlength="1000">
                 </textarea>
 
             </div>
@@ -107,15 +108,13 @@
 
                 <label class="form-label">Estado</label>
 
-                <select th:field="*{estado}"
-                    class="form-select" required>
+                <input type="text"
+                    th:value="${torneo.estado}"
+                    class="form-control" readonly>
 
-                    <option th:each="e : ${estados}"
-                        th:value="${e}"
-                        th:text="${e}">
-                    </option>
-
-                </select>
+                <small class="text-secondary">
+                    El estado cambia según el desarrollo del torneo.
+                </small>
 
             </div>
 

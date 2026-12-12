@@ -9,6 +9,7 @@ import org.springframework.data.domain.PageRequest;
 
 import com._daw.proyecto.torneos.entity.Torneo;
 import com._daw.proyecto.torneos.entity.Inscripcion;
+import com._daw.proyecto.torneos.enums.EstadoTorneo;
 import com._daw.proyecto.torneos.service.TorneoService;
 import com._daw.proyecto.torneos.service.InscripcionService;
 import com._daw.proyecto.seguridad.repository.UsuarioRepository;
@@ -41,6 +42,10 @@ public class InscripcionController {
             return "redirect:/torneo/lista";
         }
 
+        if (pagina < 0) {
+            pagina = 0;
+        }
+
         model.addAttribute("torneo", torneo);
 
         model.addAttribute("inscripciones",
@@ -66,13 +71,37 @@ public class InscripcionController {
 
         Torneo torneo = torneoService.buscarPorId(idTorneo);
 
+        // Comprobar que existe el torneo
         if (torneo == null) {
             ra.addFlashAttribute("error", "El torneo no existe");
             return "redirect:/torneo/lista";
         }
 
+        // Comprobar que el torneo esta abierto
+        if (torneo.getEstado() != EstadoTorneo.ABIERTO) {
+
+            ra.addFlashAttribute("error",
+                "Las inscripciones de este torneo estan cerradas");
+
+            return "redirect:/inscripcion/lista/" + idTorneo;
+        }
+
+        // Comprobar que quedan plazas
+        if (inscripcionService.contarParticipantes(idTorneo)
+                >= torneo.getMaxParticipantes()) {
+
+            ra.addFlashAttribute("error",
+                "No quedan plazas disponibles");
+
+            return "redirect:/inscripcion/lista/" + idTorneo;
+        }
+
         model.addAttribute("torneo", torneo);
-        model.addAttribute("usuarios", usuarioRepository.findAll());
+
+        // Mostrar solamente usuarios activos y confirmados
+        model.addAttribute("usuarios",
+            usuarioRepository.findByActivoTrueAndConfirmadoTrue()
+        );
 
         return "inscripcion/formulario";
     }
@@ -85,11 +114,14 @@ public class InscripcionController {
 
         if (inscripcionService.inscribirUsuario(idTorneo, idUsuario)) {
 
-            ra.addFlashAttribute("mensaje", "Inscripcion realizada correctamente");
+            ra.addFlashAttribute("mensaje",
+                "Inscripcion realizada correctamente");
 
         } else {
 
-            ra.addFlashAttribute("error", "No se ha podido realizar la inscripcion");
+            ra.addFlashAttribute("error",
+                "No se ha podido realizar la inscripcion. "
+                + "Comprueba las plazas, el usuario y el estado del torneo");
         }
 
         return "redirect:/inscripcion/lista/" + idTorneo;
@@ -115,7 +147,8 @@ public class InscripcionController {
 
         } else {
 
-            ra.addFlashAttribute("error", "No se puede cancelar la inscripcion");
+            ra.addFlashAttribute("error",
+                "No se puede cancelar la inscripcion");
         }
 
         return "redirect:/inscripcion/lista/" + idTorneo;

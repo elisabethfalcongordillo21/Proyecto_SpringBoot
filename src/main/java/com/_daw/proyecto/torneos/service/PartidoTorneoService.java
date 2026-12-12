@@ -1,6 +1,7 @@
 package com._daw.proyecto.torneos.service;
 
 import java.util.List;
+import java.time.LocalDateTime;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -31,8 +32,12 @@ public class PartidoTorneoService {
     private InscripcionRepository inscripcionRepository;
 
     // Listar los partidos de un torneo
-    public Page<PartidoTorneo> listarPartidos(Long idTorneo, Pageable pageable) {
-        return partidoRepository.findByTorneo_IdTorneo(idTorneo, pageable);
+    public Page<PartidoTorneo> listarPartidos(
+            Long idTorneo, Pageable pageable) {
+
+        return partidoRepository.findByTorneo_IdTorneo(
+            idTorneo, pageable
+        );
     }
 
     // Buscar un partido por su ID
@@ -49,6 +54,10 @@ public class PartidoTorneoService {
     // Generar los enfrentamientos
     @Transactional
     public boolean generarPartidos(Long idTorneo) {
+
+        if (idTorneo == null) {
+            return false;
+        }
 
         Torneo torneo = torneoRepository.findById(idTorneo).orElse(null);
 
@@ -72,8 +81,9 @@ public class PartidoTorneoService {
 
         int cantidad = participantes.size();
 
-        // Debe haber al menos dos participantes
-        if (cantidad < 2) {
+        // Comprobar el numero de participantes
+        if (cantidad < 2 ||
+            cantidad > torneo.getMaxParticipantes()) {
             return false;
         }
 
@@ -130,6 +140,7 @@ public class PartidoTorneoService {
             cantidadPartidos = cantidadPartidos / 2;
         }
 
+        // Cambiar el estado del torneo
         torneo.setEstado(EstadoTorneo.EN_CURSO);
         torneoRepository.save(torneo);
 
@@ -140,23 +151,42 @@ public class PartidoTorneoService {
     @Transactional
     public boolean guardarResultado(Long id, int puntos1, int puntos2) {
 
+        if (id == null) {
+            return false;
+        }
+
         PartidoTorneo partido = buscarPorId(id);
 
         if (partido == null) {
             return false;
         }
 
+        // Comprobar el estado del torneo
         if (partido.getTorneo().getEstado() != EstadoTorneo.EN_CURSO) {
             return false;
         }
 
+        // Comprobar el estado del partido
         if (partido.getEstado() == EstadoPartido.FINALIZADO ||
             partido.getEstado() == EstadoPartido.CANCELADO) {
             return false;
         }
 
+        // Comprobar que existen los participantes
         if (partido.getParticipante1() == null ||
             partido.getParticipante2() == null) {
+            return false;
+        }
+
+        // Comprobar que los participantes son diferentes
+        if (partido.getParticipante1().getIdInscripcion().equals(
+            partido.getParticipante2().getIdInscripcion())) {
+            return false;
+        }
+
+        // Comprobar que las inscripciones estan activas
+        if (partido.getParticipante1().getEstado() != EstadoInscripcion.ACTIVA ||
+            partido.getParticipante2().getEstado() != EstadoInscripcion.ACTIVA) {
             return false;
         }
 
@@ -172,6 +202,11 @@ public class PartidoTorneoService {
 
         partido.setPuntuacion1(puntos1);
         partido.setPuntuacion2(puntos2);
+
+        // Registrar la fecha si no tiene una asignada
+        if (partido.getFechaPartido() == null) {
+            partido.setFechaPartido(LocalDateTime.now());
+        }
 
         // Determinar el ganador
         if (puntos1 > puntos2) {
@@ -213,9 +248,13 @@ public class PartidoTorneoService {
         } else {
 
             if (partido.getPosicion() % 2 != 0) {
+
                 siguientePartido.setParticipante1(partido.getGanador());
+
             } else {
+
                 siguientePartido.setParticipante2(partido.getGanador());
+
             }
 
             partidoRepository.save(siguientePartido);
