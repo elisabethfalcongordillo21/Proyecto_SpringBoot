@@ -80,14 +80,14 @@
         <ul class="pagination">
             <li class="page-item" th:classappend="${pagina.first} ? 'disabled'">
                 <a class="page-link"
-                   th:href="@{/buscar(texto=${texto}, juegoId=${juegoId}, estado=${estado}, desde=${desde}, hasta=${hasta}, pagina=${pagina.number - 1})}">Anterior</a>
+                   th:href="@{/buscar(texto=${texto}, juegoId=${juegoId}, estado=${estado}, desde=${desde}, hasta=${hasta}, page=${pagina.number - 1})}">Anterior</a>
             </li>
             <li class="page-item disabled">
                 <span class="page-link" th:text="${pagina.number + 1} + ' de ' + ${pagina.totalPages}"></span>
             </li>
             <li class="page-item" th:classappend="${pagina.last} ? 'disabled'">
                 <a class="page-link"
-                   th:href="@{/buscar(texto=${texto}, juegoId=${juegoId}, estado=${estado}, desde=${desde}, hasta=${hasta}, pagina=${pagina.number + 1})}">Siguiente</a>
+                   th:href="@{/buscar(texto=${texto}, juegoId=${juegoId}, estado=${estado}, desde=${desde}, hasta=${hasta}, page=${pagina.number + 1})}">Siguiente</a>
             </li>
         </ul>
     </nav>

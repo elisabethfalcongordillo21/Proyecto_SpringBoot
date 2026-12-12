@@ -2,6 +2,9 @@ package com._daw.proyecto.datos.controller;
 
 import com._daw.proyecto.datos.service.WishlistService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -19,8 +22,8 @@ public class WishlistController {
     private final WishlistService wishlistService;
 
     @GetMapping
-    public String listar(@RequestParam(defaultValue = "0") int pagina, Model model) {
-        model.addAttribute("pagina", wishlistService.listar(pagina, 12));
+    public String listar(@PageableDefault(size = 12, sort = "fechaCreacion", direction = Sort.Direction.DESC) Pageable pageable, Model model) {
+        model.addAttribute("pagina", wishlistService.listar(pageable));
         model.addAttribute("juegos", wishlistService.listarTodosLosJuegos());
         return "datos/wishlist/lista";
     }
