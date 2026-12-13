@@ -104,12 +104,12 @@ En Windows salen avisos «LF will be replaced by CRLF»: son normales.
 - **Usuario**: `com._daw.proyecto.seguridad.model.Usuario` (id `idUsuario`, columna `id_usuario`, tabla `usuario`).
   Las relaciones hacia Usuario (Inscripcion, Torneo.organizador, Wishlist) las crea cada uno en su entidad.
 - **Auditoría**: `com._daw.proyecto.seguridad.service.AuditService` →
-  `registrar(Usuario usuario, String accion, String descripcion)` (usuario puede ser null).
-  De momento es falso (solo escribe en consola).
+  `registrar(Usuario usuario, String accion, String descripcion)` (usuario puede ser null). Guarda en `audit_log`.
 - **Seguridad**: permisos por URL en `seguridad/config/SecurityConfig`; una ruta nueva exige sesión salvo que se añada allí.
   Usuario actual: `@AuthenticationPrincipal UsuarioAutenticado actual` → `actual.getIdUsuario()` (no recibir el id por
   parámetro). Los formularios POST deben usar `th:action` (CSRF). En plantillas: `sec:authorize="hasRole('ADMIN')"`.
-- **Email**: `EmailService` de Eli (firma pendiente de definir).
+- **Email**: `EmailService` de Eli. Seguridad usa la interfaz `seguridad/service/CorreoSeguridad`; al juntar ramas hay
+  que sustituir `CorreoConsola` por una implementación que llame a `EmailService`.
 - **Layout**: cada página usa `th:replace="~{layout/base :: layout(~{::title}, ~{::main})}"`
   y pone su contenido en `<main class="container py-4 flex-grow-1">`.
 - **Confirmación de acciones críticas**: `fragments/confirmacion :: boton(accion, mensaje, texto, clase)`.

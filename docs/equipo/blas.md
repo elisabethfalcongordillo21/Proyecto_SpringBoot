@@ -27,15 +27,17 @@ Rama: `Blas` · Paquete: `com._daw.proyecto.seguridad`
 | Perfil dev con 3 usuarios (admin, usuario, invitado) | ✅ Hecho |
 | Layout base Bootstrap + fragmento de confirmación | ✅ Hecho (fragmento sin probar en una acción real) |
 | Spring Security: login local, registro, 3 roles y permisos | ✅ Hecho (rutas de otros módulos sin probar) |
-| OAuth2 (Google + GitHub) | ⏳ Pendiente |
+| OAuth2 (Google + GitHub) | ✅ Programado (falta crear las claves y probar con ellas) |
 | Navbar con usuario logueado y mostrar/ocultar según rol | ✅ Hecho en el layout |
-| Endpoints de confirmación de cuenta y reseteo de contraseña | ⏳ Pendiente |
-| AuditService real (guardar en AuditLog) | ⏳ Pendiente |
-| Panel admin, gestión de usuarios, vista de logs, gráfico Chart.js | ⏳ Pendiente |
-| Dashboard personal (actividad, editar datos y foto) | ⏳ Pendiente |
-| Datos de prueba (20 registros por tabla) | ⏳ Pendiente |
-| Configuración MySQL (perfil de producción) | ⏳ Pendiente |
-| README: sección, credenciales, instalación y configuración | ⏳ Pendiente |
+| Endpoints de confirmación de cuenta y reseteo de contraseña | ✅ Hecho |
+| Envío real de esos correos | ⏳ Pendiente de unir con `EmailService` |
+| AuditService real (guardar en AuditLog) | ✅ Hecho |
+| Panel admin, gestión de usuarios, vista de logs, gráfico Chart.js | ✅ Hecho |
+| Dashboard personal (actividad, editar datos y foto) | ✅ Hecho |
+| Datos de prueba (20 registros por tabla) | ✅ `db/gamestock.sql` |
+| Configuración MySQL (perfil `mysql`) | ✅ Hecho (mismo archivo que Eli) |
+| README: sección, credenciales, instalación y configuración | ✅ Hecho |
+| Dos diapositivas | ✅ Guion en `docs/presentacion/seguridad.md` (falta pasarlo a la presentación) |
 
 ## Esquema de mis tablas (diagrama E-R)
 
@@ -53,11 +55,11 @@ Rama: `Blas` · Paquete: `com._daw.proyecto.seguridad`
 - Las entidades van en `seguridad.model` (el nombre que usan las demás ramas).
 - Roles en BD: `ADMIN`, `USUARIO`, `INVITADO` (sin prefijo `ROLE_`; añadirlo al mapear a Spring Security).
 - `Usuario.roles` es LAZY. Para el login usar `UsuarioRepository.findWithRolesByEmail` (`@EntityGraph`).
-- `AuditService` es interfaz; `FakeAuditService` solo escribe en consola.
+- `AuditService` es interfaz; `AuditServiceImpl` guarda en `audit_log`.
 - `DevDataLoader` (perfil dev) crea los 3 roles y un usuario de cada uno.
 - Contraseñas cifradas con `DelegatingPasswordEncoder` (`{bcrypt}...`).
 - El visitante sin sesión es el «invitado». Gestión de torneos y resultados: solo ADMIN (confirmar con Eli).
-- El registro deja `confirmado=false`; aún no se exige (se hará con los tokens).
+- Sin confirmar la cuenta no se puede entrar. Confirmación: 24 h; recuperación: 1 h.
 - Layout con fragmentos de Thymeleaf (sin layout-dialect). Bootstrap y Bootstrap Icons por CDN.
 - Confirmación: fragmento `fragments/confirmacion :: boton(...)` + modal en el layout + `static/js/confirmacion.js`.
 
@@ -86,3 +88,5 @@ Rama: `Blas` · Paquete: `com._daw.proyecto.seguridad`
 - **2026-12-13 22:33** — Revisado mi módulo contra `gamestock.sql` (tablas coinciden, `mvnw test` correcto) y actualizada mi sección de `Estado_proyecto.md`. Detectado que `develop`, `parte_eli` e `Ivan` siguen con `seguridad.model`. Sin commit.
 - **2026-12-13 22:45** — Spring Security: login local, registro, BCrypt, permisos por rol, usuario en la navbar, página 403, auditoría de accesos (con el servicio falso) y tests. Commit `5cc1bab`.
 - **2026-12-13 22:46** — Renombrado `seguridad.entity` → `seguridad.model` para coincidir con `develop`, `parte_eli` e `Ivan`. Tests correctos.
+- **2026-12-13 23:10** — Completado el resto del módulo: confirmación y recuperación, OAuth2, auditoría real, panel admin,
+  usuarios, logs, gráficos, panel personal, script SQL, perfil MySQL, README y guion de diapositivas. Sin commit.

@@ -13,8 +13,23 @@
             <div class="alert alert-danger" th:if="${param.error}">
                 Email o contraseña incorrectos, o cuenta desactivada.
             </div>
+            <div class="alert alert-warning" th:if="${param.sinConfirmar}">
+                Falta confirmar tu cuenta.
+                <a th:href="@{/reenviar-confirmacion}" class="alert-link">Reenviar el correo</a>
+            </div>
+            <div class="alert alert-danger" th:if="${param.errorExterno}">
+                No se pudo entrar: la cuenta está desactivada o el proveedor no ha verificado tu email.
+            </div>
+            <div class="alert alert-danger" th:if="${param.enlaceInvalido}">
+                El enlace no es válido o ha caducado.
+            </div>
+            <div class="alert alert-success" th:if="${param.confirmado}">Cuenta confirmada. Ya puedes entrar.</div>
+            <div class="alert alert-success" th:if="${param.restablecida}">Contraseña cambiada.</div>
+            <div class="alert alert-info" th:if="${param.correoEnviado}">
+                Si el email corresponde a una cuenta, te hemos enviado un enlace.
+            </div>
             <div class="alert alert-success" th:if="${param.registrado}">
-                Cuenta creada. Ya puedes iniciar sesión.
+                Cuenta creada. Revisa tu correo para confirmarla.
             </div>
             <div class="alert alert-info" th:if="${param.logout}">Has cerrado la sesión.</div>
 
@@ -28,7 +43,16 @@
                     <input type="password" id="contrasena" name="contrasena" class="form-control" required>
                 </div>
                 <button type="submit" class="btn btn-primary">Entrar</button>
+                <a class="small mt-2 text-center" th:href="@{/recuperar}">¿Has olvidado la contraseña?</a>
             </form>
+
+            <div class="d-grid gap-2 mt-3" th:unless="${#lists.isEmpty(proveedores)}">
+                <a class="btn btn-outline-dark" th:each="p : ${proveedores}"
+                   th:href="@{/oauth2/authorization/{id}(id=${p.registrationId})}">
+                    <i th:classappend="'bi-' + ${p.registrationId}" class="bi"></i>
+                    <span th:text="'Entrar con ' + ${p.clientName}">Entrar</span>
+                </a>
+            </div>
 
             <p class="mt-3">¿No tienes cuenta? <a th:href="@{/registro}">Regístrate</a></p>
         </div>

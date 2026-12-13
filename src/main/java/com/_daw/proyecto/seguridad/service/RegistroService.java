@@ -21,6 +21,7 @@ public class RegistroService {
     private final RolRepository rolRepository;
     private final PasswordEncoder passwordEncoder;
     private final AuditService auditService;
+    private final CuentaService cuentaService;
 
     public boolean existeEmail(String email) {
         return usuarioRepository.existsByEmail(normalizar(email));
@@ -36,12 +37,13 @@ public class RegistroService {
         usuario.setApellidos(apellidos == null ? null : apellidos.trim());
         usuario.setEmail(normalizar(email));
         usuario.setContrasena(passwordEncoder.encode(contrasena));
-        // TODO: queda sin confirmar; al añadir los tokens se exigirá la confirmación por correo
+        // No podrá entrar hasta pulsar el enlace que se le envía
         usuario.setConfirmado(false);
         usuario.getRoles().add(rol);
 
         usuarioRepository.save(usuario);
         auditService.registrar(usuario, "REGISTRO", "Alta de cuenta local");
+        cuentaService.enviarConfirmacion(usuario);
         return usuario;
     }
 
