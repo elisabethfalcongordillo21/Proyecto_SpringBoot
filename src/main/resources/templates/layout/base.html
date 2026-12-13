@@ -13,6 +13,7 @@
   de fragments/confirmacion.html: muestra el modal de confirmación de abajo.
 -->
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
       th:fragment="layout(title, content)">
 <head>
     <meta charset="UTF-8">
@@ -42,10 +43,20 @@
                 <li class="nav-item"><a class="nav-link" href="#">Juegos</a></li>
                 <li class="nav-item"><a class="nav-link" href="#">Ofertas</a></li>
             </ul>
-            <!-- TODO: con Spring Security, mostrar aquí el usuario logueado y ocultar según rol -->
-            <div class="d-flex gap-2">
-                <a class="btn btn-outline-light btn-sm" href="#">Iniciar sesión</a>
-                <a class="btn btn-primary btn-sm" href="#">Registrarse</a>
+            <!-- Para ocultar según rol: sec:authorize="hasRole('ADMIN')" -->
+            <div class="d-flex gap-2" sec:authorize="isAnonymous()">
+                <a class="btn btn-outline-light btn-sm" th:href="@{/login}">Iniciar sesión</a>
+                <a class="btn btn-primary btn-sm" th:href="@{/registro}">Registrarse</a>
+            </div>
+            <div class="d-flex gap-2 align-items-center" sec:authorize="isAuthenticated()">
+                <span class="navbar-text">
+                    <i class="bi bi-person-circle"></i>
+                    <span sec:authentication="principal.nombre">Usuario</span>
+                </span>
+                <span class="badge text-bg-warning" sec:authorize="hasRole('ADMIN')">Admin</span>
+                <form th:action="@{/logout}" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-outline-light btn-sm">Cerrar sesión</button>
+                </form>
             </div>
         </div>
     </div>

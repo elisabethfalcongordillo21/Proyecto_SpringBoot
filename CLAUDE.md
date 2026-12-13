@@ -105,6 +105,9 @@ En Windows salen avisos «LF will be replaced by CRLF»: son normales.
 - **Auditoría**: `com._daw.proyecto.seguridad.service.AuditService` →
   `registrar(Usuario usuario, String accion, String descripcion)` (usuario puede ser null).
   De momento es falso (solo escribe en consola).
+- **Seguridad**: permisos por URL en `seguridad/config/SecurityConfig`; una ruta nueva exige sesión salvo que se añada allí.
+  Usuario actual: `@AuthenticationPrincipal UsuarioAutenticado actual` → `actual.getIdUsuario()` (no recibir el id por
+  parámetro). Los formularios POST deben usar `th:action` (CSRF). En plantillas: `sec:authorize="hasRole('ADMIN')"`.
 - **Email**: `EmailService` de Eli (firma pendiente de definir).
 - **Layout**: cada página usa `th:replace="~{layout/base :: layout(~{::title}, ~{::main})}"`
   y pone su contenido en `<main class="container py-4 flex-grow-1">`.

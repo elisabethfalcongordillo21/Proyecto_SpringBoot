@@ -26,9 +26,9 @@ Rama: `Blas` · Paquete: `com._daw.proyecto.seguridad`
 | AuditService falso | ✅ Hecho |
 | Perfil dev con 3 usuarios (admin, usuario, invitado) | ✅ Hecho |
 | Layout base Bootstrap + fragmento de confirmación | ✅ Hecho (fragmento sin probar en una acción real) |
-| Spring Security: login local, registro, 3 roles y permisos | ⏳ Pendiente |
+| Spring Security: login local, registro, 3 roles y permisos | ✅ Hecho (rutas de otros módulos sin probar) |
 | OAuth2 (Google + GitHub) | ⏳ Pendiente |
-| Navbar con usuario logueado y mostrar/ocultar según rol | ⏳ Pendiente |
+| Navbar con usuario logueado y mostrar/ocultar según rol | ✅ Hecho en el layout |
 | Endpoints de confirmación de cuenta y reseteo de contraseña | ⏳ Pendiente |
 | AuditService real (guardar en AuditLog) | ⏳ Pendiente |
 | Panel admin, gestión de usuarios, vista de logs, gráfico Chart.js | ⏳ Pendiente |
@@ -54,7 +54,9 @@ Rama: `Blas` · Paquete: `com._daw.proyecto.seguridad`
 - `Usuario.roles` es LAZY. Para el login usar `UsuarioRepository.findWithRolesByEmail` (`@EntityGraph`).
 - `AuditService` es interfaz; `FakeAuditService` solo escribe en consola.
 - `DevDataLoader` (perfil dev) crea los 3 roles y un usuario de cada uno.
-- Contraseñas en texto plano de momento (TODO: `PasswordEncoder` al añadir Spring Security).
+- Contraseñas cifradas con `DelegatingPasswordEncoder` (`{bcrypt}...`).
+- El visitante sin sesión es el «invitado». Gestión de torneos y resultados: solo ADMIN (confirmar con Eli).
+- El registro deja `confirmado=false`; aún no se exige (se hará con los tokens).
 - Layout con fragmentos de Thymeleaf (sin layout-dialect). Bootstrap y Bootstrap Icons por CDN.
 - Confirmación: fragmento `fragments/confirmacion :: boton(...)` + modal en el layout + `static/js/confirmacion.js`.
 
@@ -80,3 +82,5 @@ Rama: `Blas` · Paquete: `com._daw.proyecto.seguridad`
   (`com._daw.proyecto.seguridad.entity.Usuario`). Creado el sistema de seguimiento: `CLAUDE.md` común,
   `docs/equipo/{blas,eli,ivan}.md` y `CLAUDE.local.md` personal.
 - **2026-12-04 21:07** — Subido a `Blas` el cambio de paquete y el sistema de seguimiento. Commit `161f049`.
+- **2026-12-13 22:33** — Revisado mi módulo contra `gamestock.sql` (tablas coinciden, `mvnw test` correcto) y actualizada mi sección de `Estado_proyecto.md`. Detectado que `develop`, `parte_eli` e `Ivan` siguen con `seguridad.model`. Sin commit.
+- **2026-12-13 22:45** — Spring Security: login local, registro, BCrypt, permisos por rol, usuario en la navbar, página 403, auditoría de accesos (con el servicio falso) y tests. Sin commit.
