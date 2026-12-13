@@ -83,4 +83,4 @@ Rama: `Blas` · Paquete: `com._daw.proyecto.seguridad`
   `docs/equipo/{blas,eli,ivan}.md` y `CLAUDE.local.md` personal.
 - **2026-12-04 21:07** — Subido a `Blas` el cambio de paquete y el sistema de seguimiento. Commit `161f049`.
 - **2026-12-13 22:33** — Revisado mi módulo contra `gamestock.sql` (tablas coinciden, `mvnw test` correcto) y actualizada mi sección de `Estado_proyecto.md`. Detectado que `develop`, `parte_eli` e `Ivan` siguen con `seguridad.model`. Sin commit.
-- **2026-12-13 22:45** — Spring Security: login local, registro, BCrypt, permisos por rol, usuario en la navbar, página 403, auditoría de accesos (con el servicio falso) y tests. Sin commit.
+- **2026-12-13 22:45** — Spring Security: login local, registro, BCrypt, permisos por rol, usuario en la navbar, página 403, auditoría de accesos (con el servicio falso) y tests. Commit `5cc1bab`.
