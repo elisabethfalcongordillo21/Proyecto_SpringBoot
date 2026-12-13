@@ -12,6 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.util.List;
+import org.springframework.cache.annotation.Cacheable;
 
 @Service
 @RequiredArgsConstructor
@@ -29,6 +30,7 @@ public class OfertaService {
                 precioMax, descuentoMin, pageable);
     }
 
+    @Cacheable("tiendas")
     public List<String> listarTiendas() {
         return ofertaRepository.listarTiendas();
     }

@@ -16,6 +16,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.List;
+import org.springframework.cache.annotation.Cacheable;
 
 @Service
 @RequiredArgsConstructor
@@ -37,6 +38,7 @@ public class PartidoBusquedaService {
                 desdeDateTime, hastaDateTime, pageable);
     }
 
+    @Cacheable("juegos")
     public List<Juego> listarJuegos() {
         return juegoRepository.findAll(Sort.by(Sort.Direction.ASC, "nombre"));
     }

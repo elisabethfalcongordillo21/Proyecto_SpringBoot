@@ -20,6 +20,7 @@ import java.time.ZoneId;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.springframework.cache.annotation.CacheEvict;
 
 @Service
 public class CheapSharkService {
@@ -30,24 +31,28 @@ public class CheapSharkService {
     private final RestClient restClient;
     private final JuegoRepository juegoRepository;
     private final OfertaRepository ofertaRepository;
+    private final AvisoOfertaService avisoOfertaService;
 
     // El User-Agent identifica a la aplicación (lo exige CheapShark).
     // Se puede cambiar con la variable de entorno CHEAPSHARK_USER_AGENT.
     public CheapSharkService(
             @Value("${CHEAPSHARK_USER_AGENT:ProyectoDAW/1.0 (proyecto-daw@example.com)}") String userAgent,
             JuegoRepository juegoRepository,
-            OfertaRepository ofertaRepository) {
+            OfertaRepository ofertaRepository,
+            AvisoOfertaService avisoOfertaService) {
         this.restClient = RestClient.builder()
                 .baseUrl("https://www.cheapshark.com/api/1.0")
                 .defaultHeader(HttpHeaders.USER_AGENT, userAgent)
                 .build();
         this.juegoRepository = juegoRepository;
         this.ofertaRepository = ofertaRepository;
+        this.avisoOfertaService = avisoOfertaService;
     }
 
     /**
      * Importa ofertas actuales. Si la oferta ya existe (mismo dealID) se actualiza.
      */
+    @CacheEvict(value = {"tiendas", "juegos", "estadisticas"}, allEntries = true)
     @Transactional
     public OfertasResult importarOfertas(int paginas) {
         Map<String, String> tiendas = cargarTiendas();
@@ -76,6 +81,7 @@ public class CheapSharkService {
                 Juego juego = obtenerOCrearJuego(d);
 
                 Oferta o = ofertaRepository.findByIdApi(d.dealId()).orElseGet(Oferta::new);
+                boolean nueva = o.getId() == null;
                 o.setIdApi(d.dealId());
                 o.setJuego(juego);
                 o.setTienda(tiendas.getOrDefault(d.storeId(), "Tienda " + d.storeId()));
@@ -85,6 +91,9 @@ public class CheapSharkService {
                 o.setUrl("https://www.cheapshark.com/redirect?dealID=" + d.dealId());
                 o.setFechaActualizacion(fecha(d.lastChange()));
                 ofertaRepository.save(o);
+                if (nueva) {
+                    avisoOfertaService.avisar(o);
+                }
                 guardadas++;
             }
         }

@@ -2,6 +2,9 @@ package com._daw.proyecto.datos.config;
 
 import com._daw.proyecto.datos.model.*;
 import com._daw.proyecto.datos.repository.*;
+import com._daw.proyecto.seguridad.model.Usuario;
+import com._daw.proyecto.seguridad.repository.UsuarioRepository;
+
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Profile;
@@ -50,6 +53,8 @@ public class DatosSeeder implements CommandLineRunner {
     private final JugadorRepository jugadorRepository;
     private final PartidoRealRepository partidoRepository;
     private final OfertaRepository ofertaRepository;
+    private final UsuarioRepository usuarioRepository;
+    private final WishlistRepository wishlistRepository;
 
     private final Random rnd = new Random(42); //siempre los mismos datos
 
@@ -64,6 +69,7 @@ public class DatosSeeder implements CommandLineRunner {
         crearJugadores(equipos);
         crearPartidos(juegos, equipos);
         crearOfertas(juegos);
+        crearWishlist(juegos);
         System.out.println("[DEV] Datos de prueba de datos/: " + juegos.size() + " juegos, "
                 + equipos.size() + " equipos");
     }
@@ -153,6 +159,22 @@ public class DatosSeeder implements CommandLineRunner {
             o.setUrl("https://example.com/oferta/" + (i + 1));
             o.setFechaActualizacion(LocalDateTime.now().minusHours(rnd.nextInt(72)));
             ofertaRepository.save(o);
+        }
+    }
+
+    private void crearWishlist(List<Juego> juegos) {
+        String[] emails = {"usuario@proyecto.com", "admin@proyecto.com", "invitado@proyecto.com"};
+        int[] cantidades = {12, 5, 3}; // 20 en total
+        for (int u = 0; u < emails.length; u++) {
+            Usuario usuario = usuarioRepository.findByEmail(emails[u]).orElse(null);
+            if (usuario == null) continue; // el usuario lo crea el seeder de Blats
+            for (int k = 0; k < cantidades[u]; k++) {
+                Wishlist w = new Wishlist();
+                w.setUsuario(usuario);
+                w.setJuego(juegos.get(k));
+                w.setNotificarOfertas(k % 2 == 0);
+                wishlistRepository.save(w);
+            }
         }
     }
 }

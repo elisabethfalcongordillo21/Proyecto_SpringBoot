@@ -12,6 +12,10 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com._daw.proyecto.datos.dto.EquiposPorJuegoDTO;
+import org.springframework.cache.annotation.Cacheable;
+import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -31,6 +35,16 @@ public class EquipoService {
                 .orElseThrow(() -> new NotFoundException("Equipo no encontrado"));
     }
 
+    public Jugador obtenerJugador(Long id) {
+        Optional<Jugador> jugador = jugadorRepository.findConEquipoById(id);
+
+        if (jugador.isEmpty()) {
+            throw new NotFoundException("Jugador no encontrado");
+        }
+
+        return jugador.get();
+    }
+
     public Page<Jugador> jugadoresDe(Long equipoId, Pageable pageable) {
         return jugadorRepository.findByEquipoId(equipoId, pageable);
     }
@@ -38,5 +52,10 @@ public class EquipoService {
     public Page<PartidoReal> partidosDe(Long equipoId, Pageable pageable) {
         return partidoRepository.findByEquipo1IdOrEquipo2IdOrderByFechaPartidoDesc(
                 equipoId, equipoId, pageable);
+    }
+
+    @Cacheable("estadisticas")
+    public List<EquiposPorJuegoDTO> equiposPorJuego() {
+        return equipoRepository.contarPorJuego();
     }
 }

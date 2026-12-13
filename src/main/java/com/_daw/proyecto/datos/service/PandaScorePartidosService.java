@@ -20,6 +20,7 @@ import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.List;
 import java.util.Set;
+import org.springframework.cache.annotation.CacheEvict;
 
 @Service
 public class PandaScorePartidosService {
@@ -52,6 +53,7 @@ public class PandaScorePartidosService {
      * Importa partidos de un videojuego.
      * Si el partido ya existe (mismo id_api) se actualiza, no se duplica.
      */
+    @CacheEvict(value = {"tiendas", "juegos", "estadisticas"}, allEntries = true)
     @Transactional
     public PartidosResult importarPartidos(String videojuego, String tipo, int paginas) {
         if (token == null || token.isBlank()) {
