@@ -1,4 +1,4 @@
-package com._daw.proyecto.seguridad.entity;
+package com._daw.proyecto.seguridad.model;
 
 import java.time.LocalDateTime;
 import java.util.HashSet;

@@ -3,7 +3,7 @@ package com._daw.proyecto.seguridad.service;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.User;
 
-import com._daw.proyecto.seguridad.entity.Usuario;
+import com._daw.proyecto.seguridad.model.Usuario;
 
 import lombok.Getter;
 

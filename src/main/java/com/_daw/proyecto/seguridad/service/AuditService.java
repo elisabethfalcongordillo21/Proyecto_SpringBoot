@@ -1,6 +1,6 @@
 package com._daw.proyecto.seguridad.service;
 
-import com._daw.proyecto.seguridad.entity.Usuario;
+import com._daw.proyecto.seguridad.model.Usuario;
 
 public interface AuditService {
 

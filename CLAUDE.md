@@ -97,10 +97,11 @@ En Windows salen avisos «LF will be replaced by CRLF»: son normales.
 
 ## Acuerdos comunes
 
-- **Paquetes**: `com._daw.proyecto.<modulo>.{entity, enums, repository, service, controller, config}`.
+- **Paquetes**: `com._daw.proyecto.<modulo>.{model, enums, repository, service, controller, config}`
+  (`torneos` usa hoy `entity` en lugar de `model`).
 - **Entidades**: Lombok, columnas en snake_case como en el diagrama E-R, campos Java en camelCase,
   todas las relaciones `FetchType.LAZY`.
-- **Usuario**: `com._daw.proyecto.seguridad.entity.Usuario` (id `idUsuario`, columna `id_usuario`, tabla `usuario`).
+- **Usuario**: `com._daw.proyecto.seguridad.model.Usuario` (id `idUsuario`, columna `id_usuario`, tabla `usuario`).
   Las relaciones hacia Usuario (Inscripcion, Torneo.organizador, Wishlist) las crea cada uno en su entidad.
 - **Auditoría**: `com._daw.proyecto.seguridad.service.AuditService` →
   `registrar(Usuario usuario, String accion, String descripcion)` (usuario puede ser null).
