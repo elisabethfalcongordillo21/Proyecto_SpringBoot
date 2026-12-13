@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Equipos por juego · Proyecto</title>
+</head>
+<body>
+<main class="container py-4">
+    <h1 class="h3 mb-4">Equipos por juego</h1>
+    <div class="card">
+        <div class="card-body" th:insert="~{datos/fragments/grafico-equipos :: grafico}"></div>
+    </div>
+</main>
+</body>
+</html>

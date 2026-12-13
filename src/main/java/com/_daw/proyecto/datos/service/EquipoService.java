@@ -12,6 +12,9 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com._daw.proyecto.datos.dto.EquiposPorJuegoDTO;
+import org.springframework.cache.annotation.Cacheable;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -38,5 +41,10 @@ public class EquipoService {
     public Page<PartidoReal> partidosDe(Long equipoId, Pageable pageable) {
         return partidoRepository.findByEquipo1IdOrEquipo2IdOrderByFechaPartidoDesc(
                 equipoId, equipoId, pageable);
+    }
+
+    @Cacheable("estadisticas")
+    public List<EquiposPorJuegoDTO> equiposPorJuego() {
+        return equipoRepository.contarPorJuego();
     }
 }

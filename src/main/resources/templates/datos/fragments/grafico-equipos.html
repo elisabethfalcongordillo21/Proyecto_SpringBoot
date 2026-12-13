@@ -1,0 +1,18 @@
+<div xmlns:th="http://www.thymeleaf.org" th:fragment="grafico">
+    <canvas id="graficoEquipos" height="120"></canvas>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script>
+        fetch('/datos/estadisticas/equipos-por-juego')
+            .then(r => r.json())
+            .then(datos => {
+                new Chart(document.getElementById('graficoEquipos'), {
+                    type: 'bar',
+                    data: {
+                        labels: datos.map(d => d.juego),
+                        datasets: [{ label: 'Equipos', data: datos.map(d => d.total) }]
+                    },
+                    options: { scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
+                });
+            });
+    </script>
+</div>

@@ -20,6 +20,7 @@ import java.time.ZoneId;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.springframework.cache.annotation.CacheEvict;
 
 @Service
 public class CheapSharkService {
@@ -48,6 +49,7 @@ public class CheapSharkService {
     /**
      * Importa ofertas actuales. Si la oferta ya existe (mismo dealID) se actualiza.
      */
+    @CacheEvict(value = {"tiendas", "juegos", "estadisticas"}, allEntries = true)
     @Transactional
     public OfertasResult importarOfertas(int paginas) {
         Map<String, String> tiendas = cargarTiendas();

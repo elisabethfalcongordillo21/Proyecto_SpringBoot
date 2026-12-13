@@ -15,6 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.RestClient;
 
 import java.util.List;
+import org.springframework.cache.annotation.CacheEvict;
 
 @Service
 public class PandaScoreService {
@@ -45,6 +46,7 @@ public PandaScoreService(@Value("${PANDASCORE_TOKEN:}") String token,
      * Importa equipos (con sus jugadores) de un videojuego, por ejemplo "lol".
      * Si el equipo o jugador ya existe (mismo id_api), lo actualiza en vez de duplicarlo.
      */
+    @CacheEvict(value = {"tiendas", "juegos", "estadisticas"}, allEntries = true)
     @Transactional
     public ImportResult importarEquipos(String videojuego, int paginas) {
         if (token == null || token.isBlank()) {
