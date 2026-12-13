@@ -89,4 +89,4 @@ Rama: `Blas` · Paquete: `com._daw.proyecto.seguridad`
 - **2026-12-13 22:45** — Spring Security: login local, registro, BCrypt, permisos por rol, usuario en la navbar, página 403, auditoría de accesos (con el servicio falso) y tests. Commit `5cc1bab`.
 - **2026-12-13 22:46** — Renombrado `seguridad.entity` → `seguridad.model` para coincidir con `develop`, `parte_eli` e `Ivan`. Tests correctos.
 - **2026-12-13 23:10** — Completado el resto del módulo: confirmación y recuperación, OAuth2, auditoría real, panel admin,
-  usuarios, logs, gráficos, panel personal, script SQL, perfil MySQL, README y guion de diapositivas. Sin commit.
+  usuarios, logs, gráficos, panel personal, script SQL, perfil MySQL, README y guion de diapositivas. Commit `9d3ef9e`.
