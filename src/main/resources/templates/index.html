@@ -1,12 +1,65 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
 <head>
-    <title>Inicio · Proyecto</title>
+    <title>Inicio · GameStock</title>
 </head>
 <body>
 <main class="container py-4 flex-grow-1">
-    <h1 class="h3">Bienvenido</h1>
-    <p class="text-secondary">Página de inicio usando el layout base.</p>
+
+    <div class="bg-dark text-white text-center rounded-3 px-3 py-5 mb-4">
+        <h1 class="mb-3"><img th:src="@{/img/logo-web.png}" alt="GameStock" class="img-fluid" style="max-height: 90px"></h1>
+        <p class="lead mb-4">Torneos de videojuegos, resultados de equipos y ofertas de juegos en un solo sitio.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+            <a class="btn btn-primary" th:href="@{/torneo/lista}">Ver torneos</a>
+            <a class="btn btn-outline-light" sec:authorize="isAnonymous()" th:href="@{/registro}">Crear cuenta</a>
+            <a class="btn btn-outline-light" sec:authorize="hasAnyRole('ADMIN','USUARIO')"
+               th:href="@{/perfil}">Mi panel</a>
+        </div>
+    </div>
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+        <div class="col">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <i class="bi bi-trophy fs-1 text-primary"></i>
+                    <h2 class="h5 mt-2">Torneos</h2>
+                    <p class="text-secondary small">Consulta los torneos y sus cuadros.</p>
+                    <a class="stretched-link" th:href="@{/torneo/lista}">Entrar</a>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <i class="bi bi-people fs-1 text-primary"></i>
+                    <h2 class="h5 mt-2">Equipos</h2>
+                    <p class="text-secondary small">Equipos y jugadores profesionales.</p>
+                    <a class="stretched-link" th:href="@{/equipos}">Entrar</a>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <i class="bi bi-search fs-1 text-primary"></i>
+                    <h2 class="h5 mt-2">Partidos</h2>
+                    <p class="text-secondary small">Busca partidos y resultados.</p>
+                    <a class="stretched-link" th:href="@{/buscar}">Entrar</a>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <i class="bi bi-tag fs-1 text-primary"></i>
+                    <h2 class="h5 mt-2">Ofertas</h2>
+                    <p class="text-secondary small">Juegos rebajados en distintas tiendas.</p>
+                    <a class="stretched-link" th:href="@{/ofertas}">Entrar</a>
+                </div>
+            </div>
+        </div>
+    </div>
 </main>
 </body>
 </html>
