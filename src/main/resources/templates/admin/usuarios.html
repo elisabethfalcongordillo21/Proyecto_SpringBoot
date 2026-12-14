@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Usuarios · Proyecto</title>
+</head>
+<body>
+<main class="container py-4 flex-grow-1">
+    <h1 class="h3 mb-3">Administración</h1>
+    <ul class="nav nav-pills mb-4">
+        <li class="nav-item"><a class="nav-link" th:href="@{/admin}">Resumen</a></li>
+        <li class="nav-item"><a class="nav-link active" th:href="@{/admin/usuarios}">Usuarios</a></li>
+        <li class="nav-item"><a class="nav-link" th:href="@{/admin/logs}">Logs</a></li>
+    </ul>
+    <div class="alert alert-success" th:if="${mensaje}" th:text="${mensaje}"></div>
+    <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+
+    <form th:action="@{/admin/usuarios}" method="get" class="row g-2 mb-3">
+        <div class="col-md-5">
+            <input type="search" name="texto" th:value="${texto}" class="form-control"
+                   placeholder="Nombre, apellidos o email" aria-label="Buscar">
+        </div>
+        <div class="col-6 col-md-3">
+            <select name="activo" class="form-select" aria-label="Estado">
+                <option value="">Todos</option>
+                <option value="true" th:selected="${activo == true}">Activos</option>
+                <option value="false" th:selected="${activo == false}">Desactivados</option>
+            </select>
+        </div>
+        <div class="col-6 col-md-2">
+            <select name="orden" class="form-select" aria-label="Orden">
+                <option value="recientes" th:selected="${orden == 'recientes'}">Recientes</option>
+                <option value="nombre" th:selected="${orden == 'nombre'}">Nombre</option>
+                <option value="email" th:selected="${orden == 'email'}">Email</option>
+            </select>
+        </div>
+        <div class="col-md-2 d-grid"><button class="btn btn-primary" type="submit">Buscar</button></div>
+    </form>
+
+    <div class="table-responsive">
+        <table class="table table-striped align-middle bg-white">
+            <thead>
+                <tr><th>Nombre</th><th>Email</th><th>Rol</th><th>Alta</th><th>Estado</th><th></th></tr>
+            </thead>
+            <tbody>
+                <tr th:each="u : ${usuarios.content}">
+                    <td th:text="${u.nombre + ' ' + (u.apellidos ?: '')}"></td>
+                    <td th:text="${u.email}"></td>
+                    <td>
+                        <span class="badge text-bg-secondary me-1" th:each="r : ${u.roles}" th:text="${r.nombre}"></span>
+                    </td>
+                    <td th:text="${#temporals.format(u.fechaRegistro, 'dd/MM/yyyy')}"></td>
+                    <td>
+                        <span class="badge" th:classappend="${u.activo} ? 'text-bg-success' : 'text-bg-danger'"
+                              th:text="${u.activo} ? 'Activo' : 'Desactivado'"></span>
+                        <span class="badge text-bg-warning" th:unless="${u.confirmado}">Sin confirmar</span>
+                    </td>
+                    <td class="text-end">
+                        <th:block th:if="${u.activo and u.idUsuario != #authentication.principal.idUsuario}">
+                            <div th:replace="~{fragments/confirmacion :: boton(
+                                    @{/admin/usuarios/{id}/estado(id=${u.idUsuario}, activo=false)},
+                                    '¿Seguro que quieres desactivar a ' + ${u.email} + '?',
+                                    'Desactivar', 'btn btn-outline-danger btn-sm')}"></div>
+                        </th:block>
+                        <th:block th:unless="${u.activo}">
+                            <div th:replace="~{fragments/confirmacion :: boton(
+                                    @{/admin/usuarios/{id}/estado(id=${u.idUsuario}, activo=true)},
+                                    '¿Seguro que quieres activar a ' + ${u.email} + '?',
+                                    'Activar', 'btn btn-outline-success btn-sm')}"></div>
+                        </th:block>
+                    </td>
+                </tr>
+                <tr th:if="${usuarios.empty}"><td colspan="6" class="text-center">Sin resultados</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div th:replace="~{fragments/paginacion :: paginas(${usuarios}, ${urlPagina})}"></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Acceso denegado · Proyecto</title>
+</head>
+<body>
+<main class="container py-4 flex-grow-1">
+    <h1 class="h3">Acceso denegado</h1>
+    <p>No tienes permiso para ver esta página.</p>
+    <a class="btn btn-primary" th:href="@{/}">Volver al inicio</a>
+</main>
+</body>
+</html>

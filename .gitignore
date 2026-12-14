@@ -31,3 +31,9 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Claude (personal) ###
+CLAUDE.local.md
+
+### Fotos subidas ###
+uploads/

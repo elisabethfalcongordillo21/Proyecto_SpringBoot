@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Logs · Proyecto</title>
+</head>
+<body>
+<main class="container py-4 flex-grow-1">
+    <h1 class="h3 mb-3">Administración</h1>
+    <ul class="nav nav-pills mb-4">
+        <li class="nav-item"><a class="nav-link" th:href="@{/admin}">Resumen</a></li>
+        <li class="nav-item"><a class="nav-link" th:href="@{/admin/usuarios}">Usuarios</a></li>
+        <li class="nav-item"><a class="nav-link active" th:href="@{/admin/logs}">Logs</a></li>
+    </ul>
+    <form th:action="@{/admin/logs}" method="get" class="row g-2 mb-3 align-items-end">
+        <div class="col-md-3">
+            <label class="form-label small" for="email">Email</label>
+            <input type="search" id="email" name="email" th:value="${email}" class="form-control">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small" for="accion">Acción</label>
+            <select id="accion" name="accion" class="form-select">
+                <option value="">Todas</option>
+                <option th:each="a : ${acciones}" th:value="${a}" th:text="${a}" th:selected="${a == accion}"></option>
+            </select>
+        </div>
+        <div class="col-6 col-md-2">
+            <label class="form-label small" for="desde">Desde</label>
+            <input type="date" id="desde" name="desde" th:value="${desde}" class="form-control">
+        </div>
+        <div class="col-6 col-md-2">
+            <label class="form-label small" for="hasta">Hasta</label>
+            <input type="date" id="hasta" name="hasta" th:value="${hasta}" class="form-control">
+        </div>
+        <div class="col-6 col-md-1">
+            <label class="form-label small" for="orden">Orden</label>
+            <select id="orden" name="orden" class="form-select">
+                <option value="desc" th:selected="${orden == 'desc'}">Nuevas</option>
+                <option value="asc" th:selected="${orden == 'asc'}">Antiguas</option>
+            </select>
+        </div>
+        <div class="col-6 col-md-1 d-grid"><button class="btn btn-primary" type="submit">Filtrar</button></div>
+    </form>
+
+    <div class="table-responsive">
+        <table class="table table-striped bg-white">
+            <thead><tr><th>Fecha</th><th>Usuario</th><th>Acción</th><th>Descripción</th></tr></thead>
+            <tbody>
+                <tr th:each="l : ${logs.content}">
+                    <td th:text="${#temporals.format(l.fechaHora, 'dd/MM/yyyy HH:mm')}"></td>
+                    <td th:text="${l.usuario != null ? l.usuario.email : 'anónimo'}"></td>
+                    <td th:text="${l.accion}"></td>
+                    <td th:text="${l.descripcion}"></td>
+                </tr>
+                <tr th:if="${logs.empty}"><td colspan="4" class="text-center">Sin resultados</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div th:replace="~{fragments/paginacion :: paginas(${logs}, ${urlPagina})}"></div>
+</main>
+</body>
+</html>

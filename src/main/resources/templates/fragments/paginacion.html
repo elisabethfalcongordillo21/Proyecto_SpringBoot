@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<!-- Uso: <div th:replace="~{fragments/paginacion :: paginas(${pagina}, ${urlPagina})}"></div> -->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav th:fragment="paginas(pagina, url)" th:if="${pagina.totalPages > 1}" aria-label="Paginación"
+     th:with="union=${#strings.contains(url, '?') ? '&' : '?'}">
+    <ul class="pagination justify-content-center">
+        <li class="page-item" th:classappend="${pagina.first} ? 'disabled'">
+            <a class="page-link" th:href="${url + union + 'page=' + (pagina.number - 1)}">Anterior</a>
+        </li>
+        <li class="page-item disabled">
+            <span class="page-link" th:text="${(pagina.number + 1) + ' de ' + pagina.totalPages}">1 de 1</span>
+        </li>
+        <li class="page-item" th:classappend="${pagina.last} ? 'disabled'">
+            <a class="page-link" th:href="${url + union + 'page=' + (pagina.number + 1)}">Siguiente</a>
+        </li>
+    </ul>
+</nav>
+</body>
+</html>

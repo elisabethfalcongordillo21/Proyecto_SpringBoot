@@ -2,6 +2,7 @@ package com._daw.proyecto.seguridad.config;
 
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Profile;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -26,6 +27,7 @@ public class DevDataLoader implements CommandLineRunner {
 
     private final RolRepository rolRepository;
     private final UsuarioRepository usuarioRepository;
+    private final PasswordEncoder passwordEncoder;
 
     @Override
     @Transactional
@@ -34,7 +36,6 @@ public class DevDataLoader implements CommandLineRunner {
         Rol usuario = crearRol("USUARIO");
         Rol invitado = crearRol("INVITADO");
 
-        // TODO: cifrar la contraseña cuando se añada Spring Security (PasswordEncoder)
         crearUsuario("Admin", "Principal", "admin@proyecto.com", "1234", admin);
         crearUsuario("Usuario", "De Prueba", "usuario@proyecto.com", "1234", usuario);
         crearUsuario("Invitado", "De Prueba", "invitado@proyecto.com", "1234", invitado);
@@ -59,7 +60,7 @@ public class DevDataLoader implements CommandLineRunner {
         u.setNombre(nombre);
         u.setApellidos(apellidos);
         u.setEmail(email);
-        u.setContrasena(contrasena);
+        u.setContrasena(passwordEncoder.encode(contrasena));
         u.setActivo(true);
         u.setConfirmado(true);
         for (Rol rol : roles) {
