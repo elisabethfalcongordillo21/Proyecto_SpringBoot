@@ -7,7 +7,6 @@ import com._daw.proyecto.seguridad.model.Usuario;
  * llamando a EmailService (enviarConfirmacion, enviarRecuperacion y enviarBienvenida).
  */
 public interface CorreoSeguridad {
-
     void enviarConfirmacion(Usuario usuario, String enlace);
 
     void enviarRecuperacion(Usuario usuario, String enlace);

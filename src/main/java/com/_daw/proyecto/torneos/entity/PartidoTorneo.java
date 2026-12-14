@@ -3,7 +3,6 @@ package com._daw.proyecto.torneos.entity;
 import jakarta.persistence.*;
 import lombok.*;
 import java.time.LocalDateTime;
-
 import com._daw.proyecto.torneos.enums.EstadoPartido;
 
 @Entity
@@ -19,7 +18,6 @@ import com._daw.proyecto.torneos.enums.EstadoPartido;
 @NoArgsConstructor
 @AllArgsConstructor
 public class PartidoTorneo {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idPartidoTorneo;

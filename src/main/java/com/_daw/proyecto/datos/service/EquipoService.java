@@ -21,7 +21,6 @@ import java.util.Optional;
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class EquipoService {
-
     private final EquipoRepository equipoRepository;
     private final JugadorRepository jugadorRepository;
     private final PartidoRealRepository partidoRepository;

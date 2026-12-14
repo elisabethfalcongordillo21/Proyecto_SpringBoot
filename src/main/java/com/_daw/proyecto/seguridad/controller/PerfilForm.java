@@ -8,7 +8,6 @@ import lombok.Setter;
 @Getter
 @Setter
 public class PerfilForm {
-
     @NotBlank(message = "El nombre es obligatorio")
     @Size(max = 100, message = "Máximo 100 caracteres")
     private String nombre;

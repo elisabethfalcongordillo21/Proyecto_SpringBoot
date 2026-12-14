@@ -14,7 +14,6 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.RestClient;
-
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
@@ -24,7 +23,6 @@ import org.springframework.cache.annotation.CacheEvict;
 
 @Service
 public class PandaScorePartidosService {
-
     private static final int POR_PAGINA = 50;
     private static final ZoneId ZONA = ZoneId.of("Europe/Madrid");
     private static final Set<String> TIPOS = Set.of("past", "upcoming", "running");

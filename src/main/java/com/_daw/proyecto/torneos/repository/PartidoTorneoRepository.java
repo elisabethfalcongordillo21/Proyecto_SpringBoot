@@ -2,15 +2,12 @@ package com._daw.proyecto.torneos.repository;
 
 import java.util.List;
 import java.util.Optional;
-
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-
 import com._daw.proyecto.torneos.entity.PartidoTorneo;
 
 public interface PartidoTorneoRepository extends JpaRepository<PartidoTorneo, Long> {
-
     // Buscar los partidos de un torneo
     Page<PartidoTorneo> findByTorneo_IdTorneo(
         Long idTorneo, Pageable pageable

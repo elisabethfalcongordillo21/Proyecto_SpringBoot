@@ -11,20 +11,16 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.RestClient;
-
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import org.springframework.cache.annotation.CacheEvict;
 
 @Service
 public class CheapSharkService {
-
     private static final int POR_PAGINA = 60;
     private static final ZoneId ZONA = ZoneId.of("Europe/Madrid");
 

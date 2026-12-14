@@ -1,7 +1,6 @@
 package com._daw.proyecto.seguridad.controller;
 
 import java.nio.file.Path;
-
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.core.io.Resource;
 import org.springframework.data.domain.PageRequest;
@@ -12,18 +11,12 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-
 import com._daw.proyecto.seguridad.model.Usuario;
 import com._daw.proyecto.seguridad.service.FotoService;
 import com._daw.proyecto.seguridad.service.PerfilService;
 import com._daw.proyecto.seguridad.service.UsuarioAutenticado;
-
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
@@ -31,7 +24,6 @@ import lombok.RequiredArgsConstructor;
 @Controller
 @RequiredArgsConstructor
 public class PerfilController {
-
     private final PerfilService perfilService;
     private final FotoService fotoService;
 

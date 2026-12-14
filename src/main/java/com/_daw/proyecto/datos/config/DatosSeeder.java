@@ -4,25 +4,20 @@ import com._daw.proyecto.datos.model.*;
 import com._daw.proyecto.datos.repository.*;
 import com._daw.proyecto.seguridad.model.Usuario;
 import com._daw.proyecto.seguridad.repository.UsuarioRepository;
-
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Random;
+import java.util.*;
 
 @Component
 @Profile("dev")
 @RequiredArgsConstructor
 public class DatosSeeder implements CommandLineRunner {
-
     private static final String[] JUEGOS = {
             "League of Legends", "Counter-Strike 2", "Valorant", "Dota 2", "Rocket League",
             "Overwatch 2", "Fortnite", "Apex Legends", "Rainbow Six Siege", "Call of Duty",

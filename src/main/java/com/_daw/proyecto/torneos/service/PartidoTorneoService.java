@@ -2,13 +2,11 @@ package com._daw.proyecto.torneos.service;
 
 import java.util.List;
 import java.time.LocalDateTime;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-
 import com._daw.proyecto.torneos.entity.Torneo;
 import com._daw.proyecto.torneos.entity.Inscripcion;
 import com._daw.proyecto.torneos.entity.PartidoTorneo;
@@ -21,7 +19,6 @@ import com._daw.proyecto.torneos.repository.PartidoTorneoRepository;
 
 @Service
 public class PartidoTorneoService {
-
     @Autowired
     private PartidoTorneoRepository partidoRepository;
 
@@ -34,7 +31,6 @@ public class PartidoTorneoService {
     // Listar los partidos de un torneo
     public Page<PartidoTorneo> listarPartidos(
             Long idTorneo, Pageable pageable) {
-
         return partidoRepository.findByTorneo_IdTorneo(
             idTorneo, pageable
         );
@@ -54,7 +50,6 @@ public class PartidoTorneoService {
     // Generar los enfrentamientos
     @Transactional
     public boolean generarPartidos(Long idTorneo) {
-
         if (idTorneo == null) {
             return false;
         }
@@ -91,7 +86,6 @@ public class PartidoTorneoService {
         int numero = cantidad;
 
         while (numero > 1) {
-
             if (numero % 2 != 0) {
                 return false;
             }
@@ -103,7 +97,6 @@ public class PartidoTorneoService {
         int posicion = 1;
 
         for (int i = 0; i < cantidad; i = i + 2) {
-
             PartidoTorneo partido = new PartidoTorneo();
 
             partido.setTorneo(torneo);
@@ -123,9 +116,7 @@ public class PartidoTorneoService {
         int cantidadPartidos = cantidad / 4;
 
         while (cantidadPartidos >= 1) {
-
             for (int i = 1; i <= cantidadPartidos; i++) {
-
                 PartidoTorneo partido = new PartidoTorneo();
 
                 partido.setTorneo(torneo);
@@ -150,7 +141,6 @@ public class PartidoTorneoService {
     // Registrar el resultado de un partido
     @Transactional
     public boolean guardarResultado(Long id, int puntos1, int puntos2) {
-
         if (id == null) {
             return false;
         }
@@ -226,7 +216,6 @@ public class PartidoTorneoService {
 
     // Avanzar al ganador a la siguiente ronda
     private void avanzarGanador(PartidoTorneo partido) {
-
         Long idTorneo = partido.getTorneo().getIdTorneo();
 
         int siguienteRonda = partido.getRonda() + 1;
@@ -239,22 +228,15 @@ public class PartidoTorneoService {
 
         // Si no hay siguiente partido, era la final
         if (siguientePartido == null) {
-
             Torneo torneo = partido.getTorneo();
 
             torneo.setEstado(EstadoTorneo.FINALIZADO);
             torneoRepository.save(torneo);
-
         } else {
-
             if (partido.getPosicion() % 2 != 0) {
-
                 siguientePartido.setParticipante1(partido.getGanador());
-
             } else {
-
                 siguientePartido.setParticipante2(partido.getGanador());
-
             }
 
             partidoRepository.save(siguientePartido);

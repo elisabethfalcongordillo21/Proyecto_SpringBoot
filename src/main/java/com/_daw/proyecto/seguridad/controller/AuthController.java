@@ -1,26 +1,19 @@
 package com._daw.proyecto.seguridad.controller;
 
 import java.nio.charset.StandardCharsets;
-
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-
+import org.springframework.web.bind.annotation.*;
 import com._daw.proyecto.seguridad.config.ProveedoresOAuth;
 import com._daw.proyecto.seguridad.service.CuentaService;
 import com._daw.proyecto.seguridad.service.RegistroService;
-
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 @Controller
 @RequiredArgsConstructor
 public class AuthController {
-
     private final RegistroService registroService;
     private final CuentaService cuentaService;
     private final ProveedoresOAuth proveedores;

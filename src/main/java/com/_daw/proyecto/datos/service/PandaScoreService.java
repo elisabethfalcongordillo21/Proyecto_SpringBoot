@@ -13,13 +13,11 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.RestClient;
-
 import java.util.List;
 import org.springframework.cache.annotation.CacheEvict;
 
 @Service
 public class PandaScoreService {
-
     private static final int POR_PAGINA = 50;
 
     private final RestClient restClient;

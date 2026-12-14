@@ -5,12 +5,10 @@ import org.springframework.context.annotation.Profile;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
-
 import com._daw.proyecto.seguridad.model.Rol;
 import com._daw.proyecto.seguridad.model.Usuario;
 import com._daw.proyecto.seguridad.repository.RolRepository;
 import com._daw.proyecto.seguridad.repository.UsuarioRepository;
-
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -24,7 +22,6 @@ import lombok.extern.slf4j.Slf4j;
 @Profile("dev")
 @RequiredArgsConstructor
 public class DevDataLoader implements CommandLineRunner {
-
     private final RolRepository rolRepository;
     private final UsuarioRepository usuarioRepository;
     private final PasswordEncoder passwordEncoder;

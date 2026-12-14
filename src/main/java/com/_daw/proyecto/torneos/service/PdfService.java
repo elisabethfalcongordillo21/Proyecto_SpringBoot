@@ -3,10 +3,8 @@ package com._daw.proyecto.torneos.service;
 import com._daw.proyecto.torneos.entity.Torneo;
 import com.lowagie.text.*;
 import com.lowagie.text.pdf.*;
-
 import org.springframework.stereotype.Service;
 import org.springframework.core.io.ClassPathResource;
-
 import java.awt.Color;
 import java.io.ByteArrayOutputStream;
 import java.time.LocalDate;
@@ -15,10 +13,8 @@ import java.util.List;
 
 @Service
 public class PdfService {
-
     // Generar PDF de torneos
     public byte[] generarPdfTorneos(List<Torneo> torneos) {
-
         ByteArrayOutputStream salida = new ByteArrayOutputStream();
 
         Document documento = new Document(
@@ -26,7 +22,6 @@ public class PdfService {
         );
 
         try {
-
             PdfWriter escritor = PdfWriter.getInstance(documento, salida);
 
             // Pie de pagina
@@ -48,7 +43,6 @@ public class PdfService {
                 new ClassPathResource("static/img/logo.png");
 
             if (archivoLogo.exists()) {
-
                 Image logo = Image.getInstance(archivoLogo.getURL());
 
                 logo.scaleToFit(100, 60);
@@ -104,7 +98,6 @@ public class PdfService {
 
             // Cabeceras de la tabla
             for (String cabecera : cabeceras) {
-
                 PdfPCell celda = new PdfPCell(
                     new Phrase(cabecera, fuenteCabecera)
                 );
@@ -123,7 +116,6 @@ public class PdfService {
 
             // Añadir los torneos a la tabla
             for (Torneo torneo : torneos) {
-
                 tabla.addCell(torneo.getNombre());
 
                 if (torneo.getJuego() != null) {
@@ -143,7 +135,6 @@ public class PdfService {
             }
 
             if (torneos.isEmpty()) {
-
                 PdfPCell celda = new PdfPCell(
                     new Phrase("No hay torneos con los filtros seleccionados")
                 );
@@ -160,17 +151,13 @@ public class PdfService {
             documento.close();
 
             return salida.toByteArray();
-
         } catch (Exception e) {
-
             System.out.println(
                 "Error al generar el PDF: " + e.getMessage()
             );
 
             return null;
-
         } finally {
-
             if (documento.isOpen()) {
                 documento.close();
             }

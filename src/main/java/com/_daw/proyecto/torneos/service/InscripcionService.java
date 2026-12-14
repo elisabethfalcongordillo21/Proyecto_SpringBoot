@@ -2,13 +2,11 @@ package com._daw.proyecto.torneos.service;
 
 import java.time.LocalDateTime;
 import java.util.List;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-
 import com._daw.proyecto.seguridad.model.Usuario;
 import com._daw.proyecto.seguridad.repository.UsuarioRepository;
 import com._daw.proyecto.torneos.entity.Inscripcion;
@@ -20,7 +18,6 @@ import com._daw.proyecto.torneos.repository.TorneoRepository;
 
 @Service
 public class InscripcionService {
-
     @Autowired
     private InscripcionRepository inscripcionRepository;
 
@@ -57,7 +54,6 @@ public class InscripcionService {
     // Inscribir a un usuario
     @Transactional
     public boolean inscribirUsuario(Long idTorneo, Long idUsuario) {
-
         // Comprobar los identificadores
         if (idTorneo == null || idUsuario == null) {
             return false;
@@ -74,8 +70,8 @@ public class InscripcionService {
         // Comprobar que la cuenta esta confirmada
         if (!Boolean.TRUE.equals(usuario.getConfirmado())) {
             return false;
-        }     
-        
+        }
+
         // Comprobar que el torneo esta abierto
         if (torneo.getEstado() != EstadoTorneo.ABIERTO) {
             return false;
@@ -92,15 +88,11 @@ public class InscripcionService {
             .orElse(null);
 
         if (inscripcion != null) {
-
             if (inscripcion.getEstado() == EstadoInscripcion.ACTIVA) {
                 return false;
             }
-
         } else {
-
             inscripcion = new Inscripcion();
-
         }
 
         // Guardar o reactivar la inscripcion
@@ -117,7 +109,6 @@ public class InscripcionService {
     // Cancelar una inscripcion
     @Transactional
     public boolean cancelarInscripcion(Long id) {
-
         if (id == null) {
             return false;
         }

@@ -3,7 +3,6 @@ package com._daw.proyecto.torneos.entity;
 import jakarta.persistence.*;
 import lombok.*;
 import java.time.LocalDateTime;
-
 import com._daw.proyecto.torneos.enums.EstadoInscripcion;
 import com._daw.proyecto.seguridad.model.Usuario;
 
@@ -19,7 +18,6 @@ import com._daw.proyecto.seguridad.model.Usuario;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Inscripcion {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idInscripcion;

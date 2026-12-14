@@ -5,7 +5,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-
 import com._daw.proyecto.torneos.entity.Torneo;
 import com._daw.proyecto.torneos.entity.Inscripcion;
 import com._daw.proyecto.torneos.entity.PartidoTorneo;
@@ -15,13 +14,11 @@ import com._daw.proyecto.torneos.enums.EstadoPartido;
 import com._daw.proyecto.torneos.repository.TorneoRepository;
 import com._daw.proyecto.torneos.repository.InscripcionRepository;
 import com._daw.proyecto.torneos.repository.PartidoTorneoRepository;
-
 import java.time.LocalDate;
 import java.util.List;
 
 @Service
 public class TorneoService {
-
     @Autowired
     private TorneoRepository torneoRepository;
 
@@ -54,7 +51,6 @@ public class TorneoService {
     // Guardar o modificar un torneo
     @Transactional
     public Torneo guardarTorneo(Torneo torneo) {
-
         if (torneo == null) {
             return null;
         }
@@ -96,11 +92,8 @@ public class TorneoService {
 
         // Si es un torneo nuevo
         if (torneo.getIdTorneo() == null) {
-
             torneo.setEstado(EstadoTorneo.ABIERTO);
-
         } else {
-
             // Recuperar el torneo original
             Torneo original = buscarPorId(torneo.getIdTorneo());
 
@@ -148,7 +141,6 @@ public class TorneoService {
     // Eliminar un torneo sin inscripciones ni partidos
     @Transactional
     public boolean eliminarTorneo(Long id) {
-
         if (id == null) {
             return false;
         }
@@ -176,7 +168,6 @@ public class TorneoService {
     // Cancelar un torneo
     @Transactional
     public boolean cancelarTorneo(Long id) {
-
         if (id == null) {
             return false;
         }
@@ -199,10 +190,8 @@ public class TorneoService {
 
         // Cancelar los partidos pendientes o en curso
         for (PartidoTorneo partido : partidos) {
-
             if (partido.getEstado() == EstadoPartido.PENDIENTE ||
                 partido.getEstado() == EstadoPartido.EN_CURSO) {
-
                 partido.setEstado(EstadoPartido.CANCELADO);
                 partidoRepository.save(partido);
             }
@@ -216,7 +205,6 @@ public class TorneoService {
 
         // Cancelar las inscripciones activas
         for (Inscripcion inscripcion : inscripciones) {
-
             inscripcion.setEstado(EstadoInscripcion.CANCELADA);
             inscripcionRepository.save(inscripcion);
         }
@@ -231,7 +219,6 @@ public class TorneoService {
     // Cerrar las inscripciones de un torneo
     @Transactional
     public boolean cerrarTorneo(Long id) {
-
         if (id == null) {
             return false;
         }
@@ -282,7 +269,6 @@ public class TorneoService {
     // Obtener los torneos filtrados para generar el PDF
     public List<Torneo> obtenerTorneosPdf(
             Long idJuego, LocalDate desde, LocalDate hasta) {
-
         if (desde == null) {
             desde = LocalDate.of(1900, 1, 1);
         }
@@ -292,13 +278,10 @@ public class TorneoService {
         }
 
         if (idJuego != null) {
-
             return torneoRepository.findByJuego_IdAndFechaInicioBetween(
                 idJuego, desde, hasta
             );
-
         } else {
-
             return torneoRepository.findByFechaInicioBetween(
                 desde, hasta
             );

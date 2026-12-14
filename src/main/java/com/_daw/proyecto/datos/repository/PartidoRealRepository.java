@@ -2,13 +2,11 @@ package com._daw.proyecto.datos.repository;
 
 import com._daw.proyecto.datos.model.PartidoReal;
 import com._daw.proyecto.datos.model.EstadoPartido;
-
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
-
 import java.time.LocalDateTime;
 import java.util.Optional;
 

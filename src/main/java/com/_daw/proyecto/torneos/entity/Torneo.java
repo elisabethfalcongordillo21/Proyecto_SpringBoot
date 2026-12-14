@@ -5,7 +5,6 @@ import lombok.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
-
 import com._daw.proyecto.torneos.enums.EstadoTorneo;
 import com._daw.proyecto.seguridad.model.Usuario;
 import com._daw.proyecto.datos.model.Juego;
@@ -16,7 +15,6 @@ import com._daw.proyecto.datos.model.Juego;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Torneo {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idTorneo;

@@ -10,7 +10,6 @@ import org.springframework.web.bind.annotation.*;
 @Controller
 @RequestMapping("/juegos")
 public class JuegoController {
-
     @Autowired
     private JuegoRepository juegoRepository;
 
@@ -18,7 +17,6 @@ public class JuegoController {
     public String listarJuegos(
             @RequestParam(defaultValue = "0") int pagina,
             Model model) {
-
         if (pagina < 0) {
             pagina = 0;
         }

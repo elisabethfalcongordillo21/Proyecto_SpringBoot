@@ -8,19 +8,15 @@ import com._daw.proyecto.datos.repository.WishlistRepository;
 import com._daw.proyecto.seguridad.model.Usuario;
 import com._daw.proyecto.seguridad.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
+import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.util.List;
 
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class WishlistService {
-
     private static final String USUARIO_DEV = "usuario@proyecto.com";
 
     private final WishlistRepository wishlistRepository;

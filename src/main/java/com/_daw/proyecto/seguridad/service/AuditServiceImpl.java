@@ -2,18 +2,15 @@ package com._daw.proyecto.seguridad.service;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import com._daw.proyecto.seguridad.model.AuditLog;
 import com._daw.proyecto.seguridad.model.Usuario;
 import com._daw.proyecto.seguridad.repository.AuditLogRepository;
-
 import lombok.RequiredArgsConstructor;
 
 /** Guarda cada acción en la tabla audit_log. */
 @Service
 @RequiredArgsConstructor
 public class AuditServiceImpl implements AuditService {
-
     private final AuditLogRepository auditLogRepository;
 
     @Override

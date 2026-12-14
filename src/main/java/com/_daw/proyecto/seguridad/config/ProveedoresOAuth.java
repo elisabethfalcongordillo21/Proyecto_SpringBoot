@@ -2,7 +2,6 @@ package com._daw.proyecto.seguridad.config;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import org.springframework.core.env.Environment;
 import org.springframework.security.config.oauth2.client.CommonOAuth2Provider;
 import org.springframework.security.oauth2.client.registration.ClientRegistration;
@@ -15,7 +14,6 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class ProveedoresOAuth {
-
     private final List<ClientRegistration> registros = new ArrayList<>();
 
     public ProveedoresOAuth(Environment entorno) {

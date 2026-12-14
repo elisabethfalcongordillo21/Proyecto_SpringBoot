@@ -3,7 +3,6 @@ package com._daw.proyecto.seguridad.service;
 import com._daw.proyecto.seguridad.model.Usuario;
 
 public interface AuditService {
-
     /**
      * Registra una acción realizada en la aplicación.
      *

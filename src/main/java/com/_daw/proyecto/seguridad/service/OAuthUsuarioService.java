@@ -2,7 +2,6 @@ package com._daw.proyecto.seguridad.service;
 
 import java.util.List;
 import java.util.Map;
-
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.security.oauth2.client.oidc.userinfo.OidcUserRequest;
 import org.springframework.security.oauth2.client.oidc.userinfo.OidcUserService;
@@ -14,14 +13,12 @@ import org.springframework.security.oauth2.core.oidc.user.OidcUser;
 import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
-
 import lombok.RequiredArgsConstructor;
 
 /** Lee los datos de Google (OpenID) y GitHub (OAuth2) y los convierte en un usuario propio. */
 @Service
 @RequiredArgsConstructor
 public class OAuthUsuarioService {
-
     private final CuentaExternaService cuentaExternaService;
 
     public OidcUser google(OidcUserRequest peticion) {

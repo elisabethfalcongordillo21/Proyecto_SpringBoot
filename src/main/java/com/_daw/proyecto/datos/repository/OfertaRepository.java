@@ -6,13 +6,11 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
-
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
 public interface OfertaRepository extends JpaRepository<Oferta, Long> {
-
     Optional<Oferta> findByIdApi(String idApi);
 
     @EntityGraph(attributePaths = "juego")

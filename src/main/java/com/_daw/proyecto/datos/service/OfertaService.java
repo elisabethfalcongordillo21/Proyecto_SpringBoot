@@ -3,13 +3,9 @@ package com._daw.proyecto.datos.service;
 import com._daw.proyecto.datos.model.Oferta;
 import com._daw.proyecto.datos.repository.OfertaRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
+import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.math.BigDecimal;
 import java.util.List;
 import org.springframework.cache.annotation.Cacheable;
@@ -18,7 +14,6 @@ import org.springframework.cache.annotation.Cacheable;
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class OfertaService {
-
     private static final int TAMANO_PAGINA = 12;
 
     private final OfertaRepository ofertaRepository;

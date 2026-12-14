@@ -11,7 +11,6 @@ import org.springframework.security.authentication.LockedException;
 import org.springframework.security.oauth2.client.registration.InMemoryClientRegistrationRepository;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.access.intercept.AuthorizationFilter;
-
 import com._daw.proyecto.seguridad.repository.UsuarioRepository;
 import com._daw.proyecto.seguridad.service.OAuthUsuarioService;
 
@@ -23,7 +22,6 @@ import com._daw.proyecto.seguridad.service.OAuthUsuarioService;
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
-
         @Bean
         SecurityFilterChain filterChain(HttpSecurity http, ProveedoresOAuth proveedores,
                         OAuthUsuarioService oauth, UsuarioRepository usuarioRepository) throws Exception {

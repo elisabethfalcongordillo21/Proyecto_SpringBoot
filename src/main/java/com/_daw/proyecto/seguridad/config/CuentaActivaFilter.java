@@ -1,15 +1,12 @@
 package com._daw.proyecto.seguridad.config;
 
 import java.io.IOException;
-
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.filter.OncePerRequestFilter;
-
 import com._daw.proyecto.seguridad.model.Usuario;
 import com._daw.proyecto.seguridad.repository.UsuarioRepository;
 import com._daw.proyecto.seguridad.service.UsuarioAutenticado;
-
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -20,7 +17,6 @@ import lombok.RequiredArgsConstructor;
 /** Cierra la sesión de un usuario que el administrador ha desactivado mientras la tenía abierta. */
 @RequiredArgsConstructor
 class CuentaActivaFilter extends OncePerRequestFilter {
-
     private final UsuarioRepository usuarioRepository;
 
     @Override

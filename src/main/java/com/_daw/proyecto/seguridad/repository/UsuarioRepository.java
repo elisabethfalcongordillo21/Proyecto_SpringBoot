@@ -2,17 +2,14 @@ package com._daw.proyecto.seguridad.repository;
 
 import java.util.Optional;
 import java.util.List;
-
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-
 import com._daw.proyecto.seguridad.model.Usuario;
 
 public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
-
     Optional<Usuario> findByEmail(String email);
 
     /** Igual que findByEmail pero cargando también los roles (para el login). */

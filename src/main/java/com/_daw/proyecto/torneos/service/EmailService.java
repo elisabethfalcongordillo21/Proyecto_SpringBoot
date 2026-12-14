@@ -8,14 +8,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 import org.thymeleaf.context.Context;
 import org.thymeleaf.spring6.SpringTemplateEngine;
-
-import java.util.HashMap;
-import java.util.Map;
-import java.util.List;
+import java.util.*;
 
 @Service
 public class EmailService {
-
     @Autowired
     private SpringTemplateEngine templateEngine;
 
@@ -27,9 +23,7 @@ public class EmailService {
 
     // Enviar correos electronicos mediante la API de Mailtrap
     public boolean enviarCorreo(String destinatario, String asunto, String contenido) {
-
         try {
-
             if (apiKey.isEmpty()) {
                 System.out.println("No se ha configurado la API Key de Mailtrap");
                 return false;
@@ -63,7 +57,6 @@ public class EmailService {
                     .toBodilessEntity();
 
             return true;
-
         } catch (Exception e) {
             System.out.println("Error al enviar el correo: " + e.getMessage());
             return false;
@@ -72,7 +65,6 @@ public class EmailService {
 
     // Enviar correo de bienvenida
     public boolean enviarBienvenida(String destinatario, String nombre) {
-
         Context contexto = new Context();
         contexto.setVariable("nombre", nombre);
 
@@ -83,7 +75,6 @@ public class EmailService {
 
     // Enviar correo de confirmacion de cuenta
     public boolean enviarConfirmacion(String destinatario, String nombre, String enlace) {
-
         Context contexto = new Context();
         contexto.setVariable("nombre", nombre);
         contexto.setVariable("enlace", enlace);
@@ -95,7 +86,6 @@ public class EmailService {
 
     // Enviar correo de recuperacion de contraseña
     public boolean enviarRecuperacion(String destinatario, String nombre, String enlace) {
-
         Context contexto = new Context();
         contexto.setVariable("nombre", nombre);
         contexto.setVariable("enlace", enlace);
@@ -107,7 +97,6 @@ public class EmailService {
 
     // Enviar resumen semanal de torneos
     public boolean enviarResumen(String destinatario, String nombre, List<Torneo> torneos) {
-
         Context contexto = new Context();
         contexto.setVariable("nombre", nombre);
         contexto.setVariable("torneos", torneos);

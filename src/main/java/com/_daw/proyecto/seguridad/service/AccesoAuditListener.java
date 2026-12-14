@@ -5,16 +5,13 @@ import org.springframework.security.authentication.event.AbstractAuthenticationF
 import org.springframework.security.authentication.event.AuthenticationSuccessEvent;
 import org.springframework.security.authentication.event.LogoutSuccessEvent;
 import org.springframework.stereotype.Component;
-
 import com._daw.proyecto.seguridad.repository.UsuarioRepository;
-
 import lombok.RequiredArgsConstructor;
 
 /** Registra en auditoría los inicios y cierres de sesión. */
 @Component
 @RequiredArgsConstructor
 public class AccesoAuditListener {
-
     private final UsuarioRepository usuarioRepository;
     private final AuditService auditService;
 

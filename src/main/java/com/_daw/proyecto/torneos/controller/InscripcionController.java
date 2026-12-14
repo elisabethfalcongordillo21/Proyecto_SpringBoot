@@ -7,9 +7,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
-
 import jakarta.servlet.http.HttpServletRequest;
-
 import com._daw.proyecto.torneos.entity.Torneo;
 import com._daw.proyecto.torneos.entity.Inscripcion;
 import com._daw.proyecto.torneos.enums.EstadoTorneo;
@@ -21,7 +19,6 @@ import com._daw.proyecto.seguridad.service.UsuarioAutenticado;
 @Controller
 @RequestMapping("/inscripcion")
 public class InscripcionController {
-
     @Autowired
     private InscripcionService inscripcionService;
 
@@ -40,7 +37,6 @@ public class InscripcionController {
             HttpServletRequest peticion,
             Model model,
             RedirectAttributes ra) {
-
         Torneo torneo = torneoService.buscarPorId(idTorneo);
 
         if (torneo == null) {
@@ -83,7 +79,6 @@ public class InscripcionController {
             HttpServletRequest peticion,
             Model model,
             RedirectAttributes ra) {
-
         if (actual == null) {
             return "redirect:/login";
         }
@@ -97,7 +92,6 @@ public class InscripcionController {
 
         // Comprobar que el torneo esta abierto
         if (torneo.getEstado() != EstadoTorneo.ABIERTO) {
-
             ra.addFlashAttribute("error",
                 "Las inscripciones de este torneo estan cerradas");
 
@@ -107,7 +101,6 @@ public class InscripcionController {
         // Comprobar que quedan plazas
         if (inscripcionService.contarParticipantes(idTorneo)
                 >= torneo.getMaxParticipantes()) {
-
             ra.addFlashAttribute("error",
                 "No quedan plazas disponibles");
 
@@ -121,7 +114,6 @@ public class InscripcionController {
 
         // Solo el administrador puede seleccionar otros usuarios
         if (peticion.isUserInRole("ADMIN")) {
-
             model.addAttribute("usuarios",
                 usuarioRepository.findByActivoTrueAndConfirmadoTrue()
             );
@@ -138,7 +130,6 @@ public class InscripcionController {
             @AuthenticationPrincipal UsuarioAutenticado actual,
             HttpServletRequest peticion,
             RedirectAttributes ra) {
-
         if (actual == null) {
             return "redirect:/login";
         }
@@ -154,12 +145,9 @@ public class InscripcionController {
         }
 
         if (inscripcionService.inscribirUsuario(idTorneo, idUsuario)) {
-
             ra.addFlashAttribute("mensaje",
                 "Inscripcion realizada correctamente");
-
         } else {
-
             ra.addFlashAttribute("error",
                 "No se ha podido realizar la inscripcion. "
                 + "Comprueba las plazas, el usuario y el estado del torneo");
@@ -175,7 +163,6 @@ public class InscripcionController {
             @AuthenticationPrincipal UsuarioAutenticado actual,
             HttpServletRequest peticion,
             RedirectAttributes ra) {
-
         if (actual == null) {
             return "redirect:/login";
         }
@@ -191,10 +178,8 @@ public class InscripcionController {
 
         // Comprobar los permisos
         if (!peticion.isUserInRole("ADMIN")) {
-
             if (!inscripcion.getUsuario().getIdUsuario()
                     .equals(actual.getIdUsuario())) {
-
                 ra.addFlashAttribute("error",
                     "No puedes cancelar la inscripcion de otro usuario");
 
@@ -203,11 +188,8 @@ public class InscripcionController {
         }
 
         if (inscripcionService.cancelarInscripcion(id)) {
-
             ra.addFlashAttribute("mensaje", "Inscripcion cancelada");
-
         } else {
-
             ra.addFlashAttribute("error",
                 "No se puede cancelar la inscripcion");
         }

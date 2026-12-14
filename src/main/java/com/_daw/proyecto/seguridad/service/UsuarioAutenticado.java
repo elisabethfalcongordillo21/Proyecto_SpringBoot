@@ -1,15 +1,12 @@
 package com._daw.proyecto.seguridad.service;
 
 import java.util.Map;
-
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.oauth2.core.oidc.OidcIdToken;
 import org.springframework.security.oauth2.core.oidc.OidcUserInfo;
 import org.springframework.security.oauth2.core.oidc.user.OidcUser;
-
 import com._daw.proyecto.seguridad.model.Usuario;
-
 import lombok.Getter;
 import lombok.Setter;
 
@@ -18,7 +15,6 @@ import lombok.Setter;
  * {@code @AuthenticationPrincipal UsuarioAutenticado actual} y {@code actual.getIdUsuario()}.
  */
 public class UsuarioAutenticado extends User implements OidcUser {
-
     @Getter
     private final Long idUsuario;
 

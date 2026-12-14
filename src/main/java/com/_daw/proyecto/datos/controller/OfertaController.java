@@ -4,17 +4,13 @@ import com._daw.proyecto.datos.service.OfertaService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-
+import org.springframework.web.bind.annotation.*;
 import java.math.BigDecimal;
 
 @Controller
 @RequestMapping("/ofertas")
 @RequiredArgsConstructor
 public class OfertaController {
-
     private final OfertaService ofertaService;
 
     @GetMapping

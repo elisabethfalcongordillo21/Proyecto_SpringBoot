@@ -7,11 +7,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Iterator;
 import java.util.UUID;
-
 import javax.imageio.ImageIO;
 import javax.imageio.ImageReader;
 import javax.imageio.stream.ImageInputStream;
-
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -19,7 +17,6 @@ import org.springframework.web.multipart.MultipartFile;
 /** Guarda las fotos de perfil fuera del código. La imagen se vuelve a generar, así no se cuela otro fichero. */
 @Service
 public class FotoService {
-
     private static final int LADO_MAXIMO = 4000;
 
     private final Path carpeta;

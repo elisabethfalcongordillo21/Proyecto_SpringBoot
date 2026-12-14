@@ -3,19 +3,16 @@ package com._daw.proyecto.seguridad.service;
 import java.time.LocalDateTime;
 import java.util.Locale;
 import java.util.UUID;
-
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import com._daw.proyecto.seguridad.model.ConfirmationToken;
 import com._daw.proyecto.seguridad.model.PasswordResetToken;
 import com._daw.proyecto.seguridad.model.Usuario;
 import com._daw.proyecto.seguridad.repository.ConfirmationTokenRepository;
 import com._daw.proyecto.seguridad.repository.PasswordResetTokenRepository;
 import com._daw.proyecto.seguridad.repository.UsuarioRepository;
-
 import lombok.RequiredArgsConstructor;
 
 /** Confirmación de cuenta y recuperación de contraseña. Los tokens son de un solo uso. */
@@ -23,7 +20,6 @@ import lombok.RequiredArgsConstructor;
 @Transactional
 @RequiredArgsConstructor
 public class CuentaService {
-
     private static final int HORAS_CONFIRMACION = 24;
     private static final int HORAS_RECUPERACION = 1;
 

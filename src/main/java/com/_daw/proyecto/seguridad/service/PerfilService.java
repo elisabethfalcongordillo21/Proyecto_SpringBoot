@@ -4,19 +4,16 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import com._daw.proyecto.seguridad.model.AuditLog;
 import com._daw.proyecto.seguridad.model.Usuario;
 import com._daw.proyecto.seguridad.repository.AuditLogRepository;
 import com._daw.proyecto.seguridad.repository.UsuarioRepository;
-
 import lombok.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class PerfilService {
-
     private final UsuarioRepository usuarioRepository;
     private final AuditLogRepository auditLogRepository;
     private final AuditService auditService;

@@ -6,13 +6,11 @@ import com._daw.proyecto.datos.repository.WishlistRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.web.util.HtmlUtils;
-
 import java.util.List;
 
 @Service
 @RequiredArgsConstructor
 public class AvisoOfertaService {
-
     private final WishlistRepository wishlistRepository;
     private final EnvioCorreo envioCorreo;
 
