@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+    th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
+
+<head>
+    <title>Cuadro del torneo</title>
+</head>
+
+<body>
+
+    <main class="container py-4">
+
+        <h1>Cuadro del torneo</h1>
+
+        <h3 th:text="${torneo.nombre}"></h3>
+
+        <a th:href="@{/partido/lista/{id}(id=${torneo.idTorneo})}"
+            class="btn btn-secondary mb-4">
+            Volver
+        </a>
+
+        <div th:if="${partidos.isEmpty()}" class="alert alert-info">
+            Todavía no se han generado los enfrentamientos.
+        </div>
+
+        <div class="row">
+
+            <div th:each="partido : ${partidos}"
+                class="col-md-6 col-lg-4 mb-4">
+
+                <div class="card h-100">
+
+                    <div class="card-header bg-dark text-white"
+                        th:text="|Ronda ${partido.ronda} - Partido ${partido.posicion}|">
+                    </div>
+
+                    <div class="card-body">
+
+                        <!-- Participante 1 -->
+                        <div class="border rounded p-3 mb-2">
+
+                            <span th:if="${partido.participante1 != null}"
+                                th:text="${partido.participante1.usuario.nombre}">
+                            </span>
+
+                            <span th:if="${partido.participante1 == null}">
+                                Por determinar
+                            </span>
+
+                            <strong class="float-end"
+                                th:text="${partido.puntuacion1}">
+                            </strong>
+
+                        </div>
+
+                        <p class="text-center fw-bold mb-2">VS</p>
+
+                        <!-- Participante 2 -->
+                        <div class="border rounded p-3 mb-3">
+
+                            <span th:if="${partido.participante2 != null}"
+                                th:text="${partido.participante2.usuario.nombre}">
+                            </span>
+
+                            <span th:if="${partido.participante2 == null}">
+                                Por determinar
+                            </span>
+
+                            <strong class="float-end"
+                                th:text="${partido.puntuacion2}">
+                            </strong>
+
+                        </div>
+
+                        <!-- Ganador -->
+                        <div th:if="${partido.ganador != null}"
+                            class="alert alert-success mb-0">
+
+                            Ganador:
+
+                            <strong th:text="${partido.ganador.usuario.nombre}">
+                            </strong>
+
+                        </div>
+
+                        <div th:if="${partido.ganador == null}"
+                            class="text-secondary">
+
+                            Resultado pendiente
+
+                        </div>
+
+                    </div>
+
+                    <div class="card-footer"
+                        th:text="${partido.estado}">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

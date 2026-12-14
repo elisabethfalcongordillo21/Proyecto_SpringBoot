@@ -1,6 +1,7 @@
 package com._daw.proyecto.seguridad.repository;
 
 import java.util.Optional;
+import java.util.List;
 
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -20,7 +21,9 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
 
     boolean existsByEmail(String email);
 
-    Optional<Usuario> findByProveedorAndIdProveedor(String proveedor, String idProveedor);
+    Optional<Usuario> findByProveedorAndIdProveedor(
+        String proveedor, String idProveedor
+    );
 
     /** Listado del panel: texto en nombre, apellidos o email, y estado opcional. */
     @Query("""
@@ -35,4 +38,7 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
     long countByActivo(Boolean activo);
 
     long countByConfirmado(Boolean confirmado);
+
+    // Obtener usuarios activos y confirmados
+    List<Usuario> findByActivoTrueAndConfirmadoTrue();
 }

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+    th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
+
+<head>
+    <title>Resultado del partido</title>
+</head>
+
+<body>
+
+    <main class="container py-4">
+
+        <h1>Introducir resultado</h1>
+
+        <h3 th:text="${partido.torneo.nombre}"></h3>
+
+        <p th:text="|Ronda ${partido.ronda} - Partido ${partido.posicion}|">
+        </p>
+
+        <form th:if="${partido.participante1 != null
+            and partido.participante2 != null
+            and partido.estado.name() != 'FINALIZADO'
+            and partido.estado.name() != 'CANCELADO'
+            and partido.torneo.estado.name() == 'EN_CURSO'}"
+            th:action="@{/partido/resultado/{id}(id=${partido.idPartidoTorneo})}"
+            method="post">
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label"
+                        th:text="${partido.participante1.usuario.nombre}">
+                    </label>
+
+                    <input type="number" name="puntos1"
+                        class="form-control" min="0" required>
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label"
+                        th:text="${partido.participante2.usuario.nombre}">
+                    </label>
+
+                    <input type="number" name="puntos2"
+                        class="form-control" min="0" required>
+
+                </div>
+
+            </div>
+
+            <p class="text-secondary">
+                No se permiten empates en los torneos de eliminación directa.
+            </p>
+
+            <button type="submit" class="btn btn-success">
+                Guardar resultado
+            </button>
+
+        </form>
+
+        <a th:href="@{/partido/lista/{id}(id=${partido.torneo.idTorneo})}"
+            class="btn btn-secondary mt-3">
+            Volver
+        </a>
+
+    </main>
+
+</body>
+</html>

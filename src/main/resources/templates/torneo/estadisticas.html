@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+    th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
+
+<head>
+    <title>Estadísticas de torneos</title>
+</head>
+
+<body>
+
+    <main class="container py-4">
+
+        <h1 class="mb-4">Estadísticas de torneos</h1>
+
+        <a th:href="@{/torneo/lista}"
+            class="btn btn-secondary mb-4">
+            Volver al listado
+        </a>
+
+        <div class="card">
+
+            <div class="card-header bg-dark text-white">
+                Torneos por estado
+            </div>
+
+            <div class="card-body">
+
+                <canvas id="graficaTorneos"></canvas>
+
+            </div>
+
+        </div>
+
+        <!-- Libreria Chart.js -->
+        <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+
+        <!-- Grafica de torneos -->
+        <script th:inline="javascript">
+
+            const abiertos = /*[[${abiertos}]]*/ 0;
+            const cerrados = /*[[${cerrados}]]*/ 0;
+            const enCurso = /*[[${enCurso}]]*/ 0;
+            const finalizados = /*[[${finalizados}]]*/ 0;
+            const cancelados = /*[[${cancelados}]]*/ 0;
+
+            const grafica = document.getElementById("graficaTorneos");
+
+            new Chart(grafica, {
+
+                type: "bar",
+
+                data: {
+
+                    labels: [
+                        "Abiertos",
+                        "Cerrados",
+                        "En curso",
+                        "Finalizados",
+                        "Cancelados"
+                    ],
+
+                    datasets: [{
+
+                        label: "Número de torneos",
+
+                        data: [
+                            abiertos,
+                            cerrados,
+                            enCurso,
+                            finalizados,
+                            cancelados
+                        ],
+
+                        backgroundColor: [
+                            "#198754",
+                            "#6c757d",
+                            "#0d6efd",
+                            "#ffc107",
+                            "#dc3545"
+                        ],
+
+                        borderWidth: 1
+
+                    }]
+
+                },
+
+                options: {
+
+                    responsive: true,
+
+                    scales: {
+
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                stepSize: 1
+                            }
+                        }
+
+                    }
+
+                }
+
+            });
+
+        </script>
+
+    </main>
+
+</body>
+</html>
