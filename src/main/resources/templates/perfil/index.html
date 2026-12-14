@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
 <head>
     <title>Mi panel · Proyecto</title>
 </head>
@@ -8,11 +7,9 @@
 <main class="container py-4 flex-grow-1">
     <h1 class="h3 mb-3">Mi panel</h1>
     <div class="alert alert-success" th:if="${param.guardado}">Datos guardados.</div>
-
     <div class="row g-4">
         <div class="col-lg-4">
-            <form th:action="@{/perfil}" th:object="${perfilForm}" method="post" enctype="multipart/form-data"
-                  class="card card-body">
+            <form th:action="@{/perfil}" th:object="${perfilForm}" method="post" enctype="multipart/form-data" class="card card-body">
                 <div class="text-center mb-3">
                     <img th:if="${usuario.foto}" th:src="@{/fotos/{f}(f=${usuario.foto})}" alt="Foto de perfil"
                          class="rounded-circle object-fit-cover" width="120" height="120">
@@ -31,8 +28,7 @@
                 </div>
                 <div class="mb-3">
                     <label for="foto" class="form-label">Foto (máx. 1 MB)</label>
-                    <input type="file" id="foto" name="foto" class="form-control" accept="image/png,image/jpeg,image/gif"
-                           th:classappend="${errorFoto} ? 'is-invalid'">
+                    <input type="file" id="foto" name="foto" class="form-control" accept="image/png,image/jpeg,image/gif" th:classappend="${errorFoto} ? 'is-invalid'">
                     <div class="invalid-feedback" th:text="${errorFoto}"></div>
                 </div>
                 <button type="submit" class="btn btn-primary">Guardar</button>

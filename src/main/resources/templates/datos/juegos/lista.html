@@ -1,72 +1,42 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
-
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
 <head>
     <title>Juegos - GameStock</title>
 </head>
-
 <body>
     <main class="container py-4">
-
         <h1 class="mb-4">Listado de juegos</h1>
-
         <div th:if="${juegos.empty}" class="alert alert-info">
             No hay juegos disponibles.
         </div>
-
         <div class="row g-4">
-
             <div class="col-md-4" th:each="juego : ${juegos.content}">
-
                 <div class="card h-100 shadow-sm">
-
                     <img th:if="${juego.imagen != null and juego.imagen != ''}"
                          th:src="${juego.imagen}"
                          class="card-img-top"
                          style="height: 180px; object-fit: contain;"
                          alt="Imagen del juego">
-
                     <div class="card-body">
-
-                        <h5 class="card-title"
-                            th:text="${juego.nombre}">
+                        <h5 class="card-title" th:text="${juego.nombre}">
                         </h5>
-
-                        <p class="card-text"
-                           th:text="${juego.descripcion}">
+                        <p class="card-text" th:text="${juego.descripcion}">
                         </p>
-
                     </div>
-
                 </div>
-
             </div>
-
         </div>
-
         <!-- Paginación -->
-        <div class="d-flex justify-content-center align-items-center gap-3 mt-4"
-             th:if="${juegos.totalPages > 0}">
-
-            <a th:if="${juegos.hasPrevious()}"
-               th:href="@{/juegos(pagina=${pagina - 1})}"
-               class="btn btn-outline-primary">
+        <div class="d-flex justify-content-center align-items-center gap-3 mt-4" th:if="${juegos.totalPages > 0}">
+            <a th:if="${juegos.hasPrevious()}" th:href="@{/juegos(pagina=${pagina - 1})}" class="btn btn-outline-primary">
                 Anterior
             </a>
-
             <span th:text="'Página ' + ${pagina + 1} + ' de ' + ${juegos.totalPages}">
             </span>
-
-            <a th:if="${juegos.hasNext()}"
-               th:href="@{/juegos(pagina=${pagina + 1})}"
-               class="btn btn-outline-primary">
+            <a th:if="${juegos.hasNext()}" th:href="@{/juegos(pagina=${pagina + 1})}" class="btn btn-outline-primary">
                 Siguiente
             </a>
-
         </div>
-
     </main>
 </body>
-
 </html>

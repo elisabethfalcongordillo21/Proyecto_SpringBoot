@@ -1,136 +1,75 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org"
-    th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
-
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
 <head>
     <title>Formulario de torneo</title>
 </head>
-
 <body>
-
     <main class="container py-4">
-
         <h1 th:if="${torneo.idTorneo == null}">Nuevo torneo</h1>
         <h1 th:if="${torneo.idTorneo != null}">Editar torneo</h1>
-
-        <div th:if="${error}" class="alert alert-danger"
-            th:text="${error}">
+        <div th:if="${error}" class="alert alert-danger" th:text="${error}">
         </div>
-
-        <form th:action="@{/torneo/guardar}"
-            th:object="${torneo}" method="post">
-
+        <form th:action="@{/torneo/guardar}" th:object="${torneo}" method="post">
             <input type="hidden" th:field="*{idTorneo}">
-
             <!-- Nombre -->
             <div class="mb-3">
-
                 <label class="form-label">Nombre</label>
-
-                <input type="text" th:field="*{nombre}"
-                    class="form-control" maxlength="255" required>
-
+                <input type="text" th:field="*{nombre}" class="form-control" maxlength="255" required>
             </div>
-
             <!-- Descripcion -->
             <div class="mb-3">
-
                 <label class="form-label">Descripción</label>
-
                 <textarea th:field="*{descripcion}"
                     class="form-control" rows="4"
                     maxlength="1000">
                 </textarea>
-
             </div>
-
             <!-- Juego -->
             <div class="mb-3">
-
                 <label class="form-label">Juego</label>
-
-                <select th:field="*{juego}"
-                    class="form-select" required>
-
+                <select th:field="*{juego}" class="form-select" required>
                     <option value="">Selecciona un juego</option>
-
-                    <option th:each="juego : ${juegos}"
-                        th:value="${juego.id}"
-                        th:text="${juego.nombre}">
+                    <option th:each="juego : ${juegos}" th:value="${juego.id}" th:text="${juego.nombre}">
                     </option>
-
                 </select>
-
-                <small th:if="${juegos.isEmpty()}"
-                    class="text-danger">
+                <small th:if="${juegos.isEmpty()}" class="text-danger">
                     No hay juegos registrados.
                 </small>
-
             </div>
-
             <!-- Fecha de inicio -->
             <div class="mb-3">
-
                 <label class="form-label">Fecha de inicio</label>
-
-                <input type="date" th:field="*{fechaInicio}"
-                    class="form-control" required>
-
+                <input type="date" th:field="*{fechaInicio}" class="form-control" required>
             </div>
-
             <!-- Fecha de fin -->
             <div class="mb-3">
-
                 <label class="form-label">Fecha de fin</label>
-
-                <input type="date" th:field="*{fechaFin}"
-                    class="form-control" required>
-
+                <input type="date" th:field="*{fechaFin}" class="form-control" required>
             </div>
-
             <!-- Participantes -->
             <div class="mb-3">
-
                 <label class="form-label">Máximo de participantes</label>
-
-                <input type="number" th:field="*{maxParticipantes}"
-                    class="form-control" min="2" required>
-
+                <input type="number" th:field="*{maxParticipantes}" class="form-control" min="2" required>
                 <small class="text-secondary">
                     Para la eliminación directa se necesitan
                     2, 4, 8, 16, 32... participantes inscritos.
                 </small>
-
             </div>
-
             <!-- Estado -->
             <div class="mb-3">
-
                 <label class="form-label">Estado</label>
-
-                <input type="text"
-                    th:value="${torneo.estado}"
-                    class="form-control" readonly>
-
+                <input type="text" th:value="${torneo.estado}" class="form-control" readonly>
                 <small class="text-secondary">
                     El estado cambia según el desarrollo del torneo.
                 </small>
-
             </div>
-
-            <button type="submit" class="btn btn-success"
-                th:disabled="${juegos.isEmpty()}">
+            <button type="submit" class="btn btn-success" th:disabled="${juegos.isEmpty()}">
                 Guardar
             </button>
-
-            <a th:href="@{/torneo/lista}"
-                class="btn btn-secondary">
+            <a th:href="@{/torneo/lista}" class="btn btn-secondary">
                 Volver
             </a>
-
         </form>
-
     </main>
-
 </body>
 </html>

@@ -1,35 +1,22 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
 <head>
     <title th:text="${jugador.alias} + ' · Proyecto'">Jugador · Proyecto</title>
 </head>
 <body>
 <main class="container py-4">
-    <a th:if="${jugador.equipo != null}"
-       th:href="@{/equipos/{id}(id=${jugador.equipo.id})}">&larr; Volver al equipo</a>
-
+    <a th:if="${jugador.equipo != null}" th:href="@{/equipos/{id}(id=${jugador.equipo.id})}">&larr; Volver al equipo</a>
     <div class="d-flex align-items-center gap-3 my-3">
-        <img th:if="${jugador.imagen != null}"
-             th:src="${jugador.imagen}"
-             alt=""
-             style="max-height:120px;">
-        <h1 class="mb-0"
-            th:text="${jugador.alias}">Jugador</h1>
+        <img th:if="${jugador.imagen != null}" th:src="${jugador.imagen}" alt="" style="max-height:120px;">
+        <h1 class="mb-0" th:text="${jugador.alias}">Jugador</h1>
     </div>
-
     <dl class="row">
         <dt class="col-sm-3">Nombre</dt>
-        <dd class="col-sm-9"
-            th:text="${jugador.nombre} ?: '-'"></dd>
-
+        <dd class="col-sm-9" th:text="${jugador.nombre} ?: '-'"></dd>
         <dt class="col-sm-3">Nacionalidad</dt>
-        <dd class="col-sm-9"
-            th:text="${jugador.nacionalidad} ?: '-'"></dd>
-
+        <dd class="col-sm-9" th:text="${jugador.nacionalidad} ?: '-'"></dd>
         <dt class="col-sm-3">Equipo</dt>
-        <dd class="col-sm-9"
-            th:text="${jugador.equipo != null} ? ${jugador.equipo.nombre} : '-'"></dd>
+        <dd class="col-sm-9" th:text="${jugador.equipo != null} ? ${jugador.equipo.nombre} : '-'"></dd>
     </dl>
 </main>
 </body>

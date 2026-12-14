@@ -1,37 +1,30 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
 <head>
     <title>Búsqueda avanzada · Proyecto</title>
 </head>
 <body>
 <main class="container py-4">
     <h1 class="h3 mb-4">Búsqueda avanzada de partidos</h1>
-
     <div class="card mb-4">
         <div class="card-body">
             <form th:action="@{/buscar}" method="get" class="row g-3">
                 <div class="col-12 col-md-6">
                     <label for="texto" class="form-label">Equipo</label>
-                    <input id="texto" type="text" name="texto" th:value="${texto}"
-                           class="form-control" placeholder="Nombre del equipo">
+                    <input id="texto" type="text" name="texto" th:value="${texto}" class="form-control" placeholder="Nombre del equipo">
                 </div>
                 <div class="col-12 col-md-3">
                     <label for="juegoId" class="form-label">Juego</label>
                     <select id="juegoId" name="juegoId" class="form-select">
                         <option value="">Todos los juegos</option>
-                        <option th:each="juego : ${juegos}" th:value="${juego.id}"
-                                th:text="${juego.nombre}"
-                                th:selected="${juegoId != null and juegoId == juego.id}"></option>
+                        <option th:each="juego : ${juegos}" th:value="${juego.id}" th:text="${juego.nombre}" th:selected="${juegoId != null and juegoId == juego.id}"></option>
                     </select>
                 </div>
                 <div class="col-12 col-md-3">
                     <label for="estado" class="form-label">Estado</label>
                     <select id="estado" name="estado" class="form-select">
                         <option value="">Todos los estados</option>
-                        <option th:each="valor : ${estados}" th:value="${valor}"
-                                th:text="${valor}"
-                                th:selected="${estado != null and estado == valor}"></option>
+                        <option th:each="valor : ${estados}" th:value="${valor}" th:text="${valor}" th:selected="${estado != null and estado == valor}"></option>
                     </select>
                 </div>
                 <div class="col-12 col-md-3">
@@ -49,12 +42,10 @@
             </form>
         </div>
     </div>
-
     <p class="text-secondary" th:text="${pagina.totalElements} + ' partido(s) encontrado(s)'">0 partidos</p>
     <p th:if="${pagina.empty}" class="text-center text-secondary py-5">
         No hay partidos que coincidan con los filtros.
     </p>
-
     <div class="table-responsive" th:unless="${pagina.empty}">
         <table class="table table-striped align-middle">
             <thead>
@@ -75,7 +66,6 @@
             </tbody>
         </table>
     </div>
-
     <nav class="mt-4" th:if="${pagina.totalPages > 1}">
         <ul class="pagination">
             <li class="page-item" th:classappend="${pagina.first} ? 'disabled'">

@@ -1,38 +1,32 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
 <head>
     <title>Ofertas · Proyecto</title>
 </head>
 <body>
 <main class="container py-4">
     <h1 class="h3 mb-4">Ofertas de videojuegos</h1>
-
     <div class="card mb-4">
         <div class="card-body">
             <form th:action="@{/ofertas}" method="get" class="row g-3">
                 <div class="col-12 col-md-4">
                     <label for="texto" class="form-label">Juego</label>
-                    <input id="texto" type="text" name="texto" th:value="${texto}"
-                           class="form-control" placeholder="Nombre del juego">
+                    <input id="texto" type="text" name="texto" th:value="${texto}" class="form-control" placeholder="Nombre del juego">
                 </div>
                 <div class="col-12 col-md-4">
                     <label for="tienda" class="form-label">Tienda</label>
                     <select id="tienda" name="tienda" class="form-select">
                         <option value="">Todas las tiendas</option>
-                        <option th:each="t : ${tiendas}" th:value="${t}" th:text="${t}"
-                                th:selected="${tienda != null and tienda == t}"></option>
+                        <option th:each="t : ${tiendas}" th:value="${t}" th:text="${t}" th:selected="${tienda != null and tienda == t}"></option>
                     </select>
                 </div>
                 <div class="col-6 col-md-2">
                     <label for="precioMax" class="form-label">Precio máx.</label>
-                    <input id="precioMax" type="number" step="0.01" min="0" name="precioMax"
-                           th:value="${precioMax}" class="form-control">
+                    <input id="precioMax" type="number" step="0.01" min="0" name="precioMax" th:value="${precioMax}" class="form-control">
                 </div>
                 <div class="col-6 col-md-2">
                     <label for="descuentoMin" class="form-label">Descuento mín. (%)</label>
-                    <input id="descuentoMin" type="number" step="1" min="0" max="100" name="descuentoMin"
-                           th:value="${descuentoMin}" class="form-control">
+                    <input id="descuentoMin" type="number" step="1" min="0" max="100" name="descuentoMin" th:value="${descuentoMin}" class="form-control">
                 </div>
                 <div class="col-12 col-md-4">
                     <label for="orden" class="form-label">Ordenar por</label>
@@ -51,12 +45,10 @@
             </form>
         </div>
     </div>
-
     <p class="text-secondary" th:text="${pagina.totalElements} + ' oferta(s) encontrada(s)'">0 ofertas</p>
     <p th:if="${pagina.empty}" class="text-center text-secondary py-5">
         No hay ofertas que coincidan con los filtros.
     </p>
-
     <div class="table-responsive" th:unless="${pagina.empty}">
         <table class="table table-striped align-middle">
             <thead>
@@ -68,22 +60,18 @@
             <tbody>
                 <tr th:each="o : ${pagina.content}">
                     <td>
-                        <img th:if="${o.juego.imagen != null}" th:src="${o.juego.imagen}" alt=""
-                             class="me-2" style="height:32px;">
+                        <img th:if="${o.juego.imagen != null}" th:src="${o.juego.imagen}" alt="" class="me-2" style="height:32px;">
                         <span th:text="${o.juego.nombre}">Juego</span>
                     </td>
                     <td th:text="${o.tienda}">Tienda</td>
                     <td class="text-end text-decoration-line-through text-secondary"
                         th:text="${o.precioOriginal != null} ? ${#numbers.formatDecimal(o.precioOriginal, 1, 'POINT', 2, 'COMMA')} + ' $' : '-'">-</td>
-                    <td class="text-end fw-bold"
-                        th:text="${o.precioOferta != null} ? ${#numbers.formatDecimal(o.precioOferta, 1, 'POINT', 2, 'COMMA')} + ' $' : '-'">-</td>
+                    <td class="text-end fw-bold" th:text="${o.precioOferta != null} ? ${#numbers.formatDecimal(o.precioOferta, 1, 'POINT', 2, 'COMMA')} + ' $' : '-'">-</td>
                     <td class="text-end">
-                        <span class="badge text-bg-success"
-                              th:text="${o.descuento != null} ? '-' + ${#numbers.formatDecimal(o.descuento, 1, 0)} + '%' : '-'">-</span>
+                        <span class="badge text-bg-success" th:text="${o.descuento != null} ? '-' + ${#numbers.formatDecimal(o.descuento, 1, 0)} + '%' : '-'">-</span>
                     </td>
                     <td class="text-end text-nowrap">
-                        <a th:if="${o.url != null}" th:href="${o.url}" target="_blank" rel="noopener noreferrer"
-                           class="btn btn-sm btn-outline-primary">Ver oferta</a>
+                        <a th:if="${o.url != null}" th:href="${o.url}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary">Ver oferta</a>
                         <form th:action="@{/wishlist/agregar}" method="post" class="d-inline">
                             <input type="hidden" name="juegoId" th:value="${o.juego.id}">
                             <input type="hidden" name="notificarOfertas" value="true">
@@ -96,7 +84,6 @@
             </tbody>
         </table>
     </div>
-
     <nav class="mt-4" th:if="${pagina.totalPages > 1}">
         <ul class="pagination">
             <li class="page-item" th:classappend="${pagina.first} ? 'disabled'">

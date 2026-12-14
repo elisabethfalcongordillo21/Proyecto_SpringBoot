@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
 <head>
     <title>Administración · Proyecto</title>
 </head>
@@ -44,7 +43,6 @@
             </div>
         </div>
     </div>
-
     <div class="row g-3">
         <div class="col-lg-6">
             <div class="card card-body">
@@ -59,7 +57,6 @@
             </div>
         </div>
     </div>
-
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
     <script th:inline="javascript">
         const actividad = /*[[${actividad}]]*/ {dias: [], acciones: [], usuarios: []};

@@ -1,39 +1,24 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org"
-    th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
-
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
 <head>
     <title>Estadísticas de torneos</title>
 </head>
-
 <body>
-
     <main class="container py-4">
-
         <h1 class="mb-4">Estadísticas de torneos</h1>
-
-        <a th:href="@{/torneo/lista}"
-            class="btn btn-secondary mb-4">
+        <a th:href="@{/torneo/lista}" class="btn btn-secondary mb-4">
             Volver al listado
         </a>
-
         <div class="card">
-
             <div class="card-header bg-dark text-white">
                 Torneos por estado
             </div>
-
             <div class="card-body">
-
                 <canvas id="graficaTorneos"></canvas>
-
             </div>
-
         </div>
-
         <!-- Libreria Chart.js -->
         <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
-
         <!-- Grafica de torneos -->
         <script th:inline="javascript">
 
@@ -105,8 +90,6 @@
             });
 
         </script>
-
     </main>
-
 </body>
 </html>

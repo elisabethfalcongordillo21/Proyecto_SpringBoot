@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
 <head>
     <title>Logs · Proyecto</title>
 </head>
@@ -41,7 +40,6 @@
         </div>
         <div class="col-6 col-md-1 d-grid"><button class="btn btn-primary" type="submit">Filtrar</button></div>
     </form>
-
     <div class="table-responsive">
         <table class="table table-striped bg-white">
             <thead><tr><th>Fecha</th><th>Usuario</th><th>Acción</th><th>Descripción</th></tr></thead>

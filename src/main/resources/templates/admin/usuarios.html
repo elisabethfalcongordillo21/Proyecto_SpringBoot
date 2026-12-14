@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
 <head>
     <title>Usuarios · Proyecto</title>
 </head>
@@ -14,11 +13,9 @@
     </ul>
     <div class="alert alert-success" th:if="${mensaje}" th:text="${mensaje}"></div>
     <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
-
     <form th:action="@{/admin/usuarios}" method="get" class="row g-2 mb-3">
         <div class="col-md-5">
-            <input type="search" name="texto" th:value="${texto}" class="form-control"
-                   placeholder="Nombre, apellidos o email" aria-label="Buscar">
+            <input type="search" name="texto" th:value="${texto}" class="form-control" placeholder="Nombre, apellidos o email" aria-label="Buscar">
         </div>
         <div class="col-6 col-md-3">
             <select name="activo" class="form-select" aria-label="Estado">
@@ -36,7 +33,6 @@
         </div>
         <div class="col-md-2 d-grid"><button class="btn btn-primary" type="submit">Buscar</button></div>
     </form>
-
     <div class="table-responsive">
         <table class="table table-striped align-middle bg-white">
             <thead>
@@ -51,8 +47,7 @@
                     </td>
                     <td th:text="${#temporals.format(u.fechaRegistro, 'dd/MM/yyyy')}"></td>
                     <td>
-                        <span class="badge" th:classappend="${u.activo} ? 'text-bg-success' : 'text-bg-danger'"
-                              th:text="${u.activo} ? 'Activo' : 'Desactivado'"></span>
+                        <span class="badge" th:classappend="${u.activo} ? 'text-bg-success' : 'text-bg-danger'" th:text="${u.activo} ? 'Activo' : 'Desactivado'"></span>
                         <span class="badge text-bg-warning" th:unless="${u.confirmado}">Sin confirmar</span>
                     </td>
                     <td class="text-end">

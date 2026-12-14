@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
 <head>
     <title>Nueva contraseña · Proyecto</title>
 </head>
@@ -13,14 +12,12 @@
                 <input type="hidden" name="token" th:value="${token}">
                 <div class="mb-3">
                     <label for="contrasena" class="form-label">Contraseña</label>
-                    <input type="password" th:field="*{contrasena}" class="form-control"
-                           th:errorclass="is-invalid" required>
+                    <input type="password" th:field="*{contrasena}" class="form-control" th:errorclass="is-invalid" required>
                     <div class="invalid-feedback" th:errors="*{contrasena}"></div>
                 </div>
                 <div class="mb-3">
                     <label for="repetirContrasena" class="form-label">Repite la contraseña</label>
-                    <input type="password" th:field="*{repetirContrasena}" class="form-control"
-                           th:errorclass="is-invalid" required>
+                    <input type="password" th:field="*{repetirContrasena}" class="form-control" th:errorclass="is-invalid" required>
                     <div class="invalid-feedback" th:errors="*{repetirContrasena}"></div>
                 </div>
                 <button type="submit" class="btn btn-primary">Guardar</button>

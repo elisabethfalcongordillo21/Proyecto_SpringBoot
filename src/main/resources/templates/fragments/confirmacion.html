@@ -13,12 +13,8 @@
 -->
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <body>
-
-<form th:fragment="boton(accion, mensaje, texto, clase)"
-      th:action="${accion}" method="post" class="d-inline"
-      th:attr="data-confirmar=${mensaje}">
+<form th:fragment="boton(accion, mensaje, texto, clase)" th:action="${accion}" method="post" class="d-inline" th:attr="data-confirmar=${mensaje}">
     <button type="submit" th:class="${clase}" th:text="${texto}">Borrar</button>
 </form>
-
 </body>
 </html>

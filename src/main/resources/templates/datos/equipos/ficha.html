@@ -1,13 +1,11 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
 <head>
     <title th:text="${equipo.nombre} + ' · Proyecto'">Equipo · Proyecto</title>
 </head>
 <body>
 <main class="container py-4">
     <a th:href="@{/equipos}">&larr; Volver a equipos</a>
-
     <div class="d-flex align-items-center gap-3 my-3">
         <img th:if="${equipo.imagen != null}" th:src="${equipo.imagen}" alt="" style="max-height:80px;">
         <div>
@@ -19,7 +17,6 @@
             </p>
         </div>
     </div>
-
     <h2 class="h4 mt-4">Jugadores</h2>
     <p th:if="${jugadores.empty}" class="text-muted">No hay jugadores registrados.</p>
     <div class="table-responsive" th:unless="${jugadores.empty}">
@@ -28,8 +25,7 @@
             <tbody>
             <tr th:each="j : ${jugadores.content}">
                 <td>
-                    <a th:href="@{/jugadores/{id}(id=${j.id})}"
-                       th:text="${j.alias}"></a>
+                    <a th:href="@{/jugadores/{id}(id=${j.id})}" th:text="${j.alias}"></a>
                 </td>
                 <td th:text="${j.nombre}"></td>
                 <td th:text="${j.nacionalidad}"></td>
@@ -37,7 +33,6 @@
             </tbody>
         </table>
     </div>
-
     <nav th:if="${jugadores.totalPages > 1}" class="mt-2">
         <ul class="pagination pagination-sm">
             <li class="page-item" th:classappend="${jugadores.first} ? 'disabled'">
@@ -51,7 +46,6 @@
             </li>
         </ul>
     </nav>
-
     <h2 class="h4 mt-4">Partidos</h2>
     <p th:if="${partidos.empty}" class="text-muted">No hay partidos registrados.</p>
     <div class="table-responsive" th:unless="${partidos.empty}">
@@ -67,7 +61,6 @@
             </tbody>
         </table>
     </div>
-
     <nav th:if="${partidos.totalPages > 1}">
         <ul class="pagination pagination-sm">
             <li class="page-item" th:classappend="${partidos.first} ? 'disabled'">

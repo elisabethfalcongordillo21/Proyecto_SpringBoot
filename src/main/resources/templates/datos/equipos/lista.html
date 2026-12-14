@@ -1,13 +1,11 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
 <head>
     <title>Equipos · Proyecto</title>
 </head>
 <body>
 <main class="container py-4">
     <h1 class="mb-3">Equipos</h1>
-
     <form th:action="@{/equipos}" method="get" class="row g-2 mb-4">
         <div class="col-12 col-md-6">
             <input type="text" name="texto" th:value="${texto}" class="form-control" placeholder="Buscar por nombre">
@@ -16,7 +14,6 @@
             <button type="submit" class="btn btn-primary">Buscar</button>
         </div>
     </form>
-
     <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
         <div class="col" th:each="e : ${pagina.content}">
             <div class="card h-100">
@@ -32,9 +29,7 @@
             </div>
         </div>
     </div>
-
     <p class="mt-3" th:if="${pagina.empty}">No se han encontrado equipos.</p>
-
     <nav class="mt-4" th:if="${pagina.totalPages > 1}">
         <ul class="pagination">
             <li class="page-item" th:classappend="${pagina.first} ? 'disabled'">
