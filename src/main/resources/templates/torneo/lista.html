@@ -22,7 +22,8 @@
         </div>
 
         <!-- Crear torneo -->
-        <a th:href="@{/torneo/nuevo}"
+        <a th:if="${esAdmin}"
+            th:href="@{/torneo/nuevo}"
             class="btn btn-primary mb-3">
             Nuevo torneo
         </a>
@@ -80,73 +81,73 @@
             </div>
 
         </form>
+
         <!-- Exportacion PDF -->
-        <div class="card mb-4">
+        <div th:if="${esAdmin or esUsuario}" class="card mb-4">
 
-                <div class="card-header bg-dark text-white">
-                    Exportar informe de torneos
-                </div>
+            <div class="card-header bg-dark text-white">
+                Exportar informe de torneos
+            </div>
 
-                <div class="card-body">
+            <div class="card-body">
 
-                    <form th:action="@{/torneo/pdf}"
-                        method="get" class="row g-3">
+                <form th:action="@{/torneo/pdf}"
+                    method="get" class="row g-3">
 
-                        <!-- Filtro por videojuego -->
-                        <div class="col-md-4">
+                    <!-- Filtro por videojuego -->
+                    <div class="col-md-4">
 
-                            <label class="form-label">Videojuego</label>
+                        <label class="form-label">Videojuego</label>
 
-                            <select name="idJuego" class="form-select">
+                        <select name="idJuego" class="form-select">
 
-                                <option value="">Todos los videojuegos</option>
+                            <option value="">Todos los videojuegos</option>
 
-                                <option th:each="juego : ${juegos}"
-                                    th:value="${juego.id}"
-                                    th:text="${juego.nombre}">
-                                </option>
+                            <option th:each="juego : ${juegos}"
+                                th:value="${juego.id}"
+                                th:text="${juego.nombre}">
+                            </option>
 
-                            </select>
+                        </select>
 
-                        </div>
+                    </div>
 
-                        <!-- Fecha inicial -->
-                        <div class="col-md-3">
+                    <!-- Fecha inicial -->
+                    <div class="col-md-3">
 
-                            <label class="form-label">Desde</label>
+                        <label class="form-label">Desde</label>
 
-                            <input type="date" name="desde"
-                                class="form-control">
+                        <input type="date" name="desde"
+                            class="form-control">
 
-                        </div>
+                    </div>
 
-                        <!-- Fecha final -->
-                        <div class="col-md-3">
+                    <!-- Fecha final -->
+                    <div class="col-md-3">
 
-                            <label class="form-label">Hasta</label>
+                        <label class="form-label">Hasta</label>
 
-                            <input type="date" name="hasta"
-                                class="form-control">
+                        <input type="date" name="hasta"
+                            class="form-control">
 
-                        </div>
+                    </div>
 
-                        <!-- Boton de descarga -->
-                        <div class="col-md-2 d-flex align-items-end">
+                    <!-- Boton de descarga -->
+                    <div class="col-md-2 d-flex align-items-end">
 
-                            <button type="submit"
-                                class="btn btn-danger w-100">
+                        <button type="submit"
+                            class="btn btn-danger w-100">
+                            Exportar PDF
+                        </button>
 
-                                Exportar PDF
+                    </div>
 
-                            </button>
+                </form>
 
-                        </div>
-
-                    </form>
-
-                </div>
+            </div>
 
         </div>
+
         <!-- Tabla de torneos -->
         <div class="table-responsive">
 
@@ -198,14 +199,16 @@
                         <td>
 
                             <!-- Editar -->
-                            <a th:if="${torneo.estado.name() == 'ABIERTO'}"
+                            <a th:if="${esAdmin
+                                and torneo.estado.name() == 'ABIERTO'}"
                                 th:href="@{/torneo/editar/{id}(id=${torneo.idTorneo})}"
                                 class="btn btn-warning btn-sm">
                                 Editar
                             </a>
 
                             <!-- Inscripciones -->
-                            <a th:href="@{/inscripcion/lista/{id}(id=${torneo.idTorneo})}"
+                            <a th:if="${esAdmin or esUsuario}"
+                                th:href="@{/inscripcion/lista/{id}(id=${torneo.idTorneo})}"
                                 class="btn btn-info btn-sm">
                                 Inscripciones
                             </a>
@@ -217,7 +220,8 @@
                             </a>
 
                             <!-- Cerrar inscripciones -->
-                            <form th:if="${torneo.estado.name() == 'ABIERTO'}"
+                            <form th:if="${esAdmin
+                                and torneo.estado.name() == 'ABIERTO'}"
                                 th:action="@{/torneo/cerrar/{id}(id=${torneo.idTorneo})}"
                                 method="post" class="d-inline">
 
@@ -229,7 +233,8 @@
                             </form>
 
                             <!-- Cancelar torneo -->
-                            <div th:if="${torneo.estado.name() != 'CANCELADO'
+                            <div th:if="${esAdmin
+                                and torneo.estado.name() != 'CANCELADO'
                                 and torneo.estado.name() != 'FINALIZADO'}"
                                 class="d-inline">
 
@@ -243,11 +248,15 @@
                             </div>
 
                             <!-- Eliminar torneo -->
-                            <div th:replace="~{fragments/confirmacion :: boton(
-                                @{/torneo/eliminar/{id}(id=${torneo.idTorneo})},
-                                '¿Seguro que quieres eliminar este torneo?',
-                                'Eliminar',
-                                'btn btn-danger btn-sm')}">
+                            <div th:if="${esAdmin}" class="d-inline">
+
+                                <div th:replace="~{fragments/confirmacion :: boton(
+                                    @{/torneo/eliminar/{id}(id=${torneo.idTorneo})},
+                                    '¿Seguro que quieres eliminar este torneo?',
+                                    'Eliminar',
+                                    'btn btn-danger btn-sm')}">
+                                </div>
+
                             </div>
 
                         </td>

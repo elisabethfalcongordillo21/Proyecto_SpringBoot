@@ -23,7 +23,8 @@
         </div>
 
         <!-- Generar enfrentamientos -->
-        <form th:if="${torneo.estado.name() == 'CERRADO'}"
+        <form th:if="${esAdmin
+            and torneo.estado.name() == 'CERRADO'}"
             th:action="@{/partido/generar/{id}(id=${torneo.idTorneo})}"
             method="post" class="d-inline">
 
@@ -56,7 +57,7 @@
                         <th>Resultado</th>
                         <th>Ganador</th>
                         <th>Estado</th>
-                        <th>Acciones</th>
+                        <th th:if="${esAdmin}">Acciones</th>
                     </tr>
                 </thead>
 
@@ -118,7 +119,7 @@
 
                         <td th:text="${partido.estado}"></td>
 
-                        <td>
+                        <td th:if="${esAdmin}">
 
                             <a th:if="${partido.participante1 != null
                                 and partido.participante2 != null
@@ -137,9 +138,17 @@
                     </tr>
 
                     <tr th:if="${partidos.isEmpty()}">
-                        <td colspan="8" class="text-center">
+
+                        <td th:if="${esAdmin}" colspan="8"
+                            class="text-center">
                             Todavía no hay partidos
                         </td>
+
+                        <td th:if="${!esAdmin}" colspan="7"
+                            class="text-center">
+                            Todavía no hay partidos
+                        </td>
+
                     </tr>
 
                 </tbody>

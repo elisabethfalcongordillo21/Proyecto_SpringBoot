@@ -24,59 +24,73 @@ import com._daw.proyecto.seguridad.service.OAuthUsuarioService;
 @EnableWebSecurity
 public class SecurityConfig {
 
-    @Bean
-    SecurityFilterChain filterChain(HttpSecurity http, ProveedoresOAuth proveedores,
-            OAuthUsuarioService oauth, UsuarioRepository usuarioRepository) throws Exception {
-        http
-            .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/", "/login", "/registro", "/confirmar", "/reenviar-confirmacion",
-                        "/recuperar", "/restablecer", "/error", "/favicon.ico",
-                        "/css/**", "/js/**", "/img/**").permitAll()
+        @Bean
+        SecurityFilterChain filterChain(HttpSecurity http, ProveedoresOAuth proveedores,
+                        OAuthUsuarioService oauth, UsuarioRepository usuarioRepository) throws Exception {
+                http
+                                .authorizeHttpRequests(auth -> auth
+                                                .requestMatchers("/", "/login", "/registro", "/confirmar",
+                                                                "/reenviar-confirmacion",
+                                                                "/recuperar", "/restablecer", "/error", "/favicon.ico",
+                                                                "/css/**", "/js/**", "/img/**")
+                                                .permitAll()
 
-                // Solo administrador
-                .requestMatchers("/admin/**", "/datos/importar/**",
-                        "/torneo/nuevo", "/torneo/editar/**", "/torneo/guardar", "/torneo/eliminar/**",
-                        "/torneo/cancelar/**", "/torneo/cerrar/**",
-                        "/partido/generar/**", "/partido/resultado/**").hasRole("ADMIN")
+                                                // Solo administrador
+                                                .requestMatchers("/admin/**", "/datos/importar/**",
+                                                                "/torneo/nuevo", "/torneo/editar/**", "/torneo/guardar",
+                                                                "/torneo/eliminar/**",
+                                                                "/torneo/cancelar/**", "/torneo/cerrar/**",
+                                                                "/partido/generar/**", "/partido/resultado/**")
+                                                .hasRole("ADMIN")
 
-                // Consulta pública (sin iniciar sesión)
-                .requestMatchers(HttpMethod.GET,
-                        "/torneo/lista", "/torneo/estadisticas", "/partido/lista/**", "/partido/cuadro/**",
-                        "/equipos/**", "/jugadores/**", "/buscar/**", "/ofertas/**",
-                        "/estadisticas/**", "/datos/estadisticas/**").permitAll()
+                                                // Consulta pública (sin iniciar sesión)
+                                                .requestMatchers(HttpMethod.GET,
+                                                                "/torneo/lista", "/torneo/estadisticas",
+                                                                "/partido/lista/**", "/partido/cuadro/**",
+                                                                "/equipos/**", "/jugadores/**", "/buscar/**",
+                                                                "/ofertas/**",
+                                                                "/juegos", "/juegos/**",
+                                                                "/estadisticas/**", "/datos/estadisticas/**")
+                                                .permitAll()
 
-                // Usuarios registrados
-                .requestMatchers("/perfil/**", "/fotos/**", "/inscripcion/**", "/wishlist/**", "/torneo/pdf").hasAnyRole("ADMIN", "USUARIO")
+                                                // Usuarios registrados
+                                                .requestMatchers("/perfil/**", "/fotos/**", "/inscripcion/**",
+                                                                "/wishlist/**", "/torneo/pdf")
+                                                .hasAnyRole("ADMIN", "USUARIO")
 
-                .anyRequest().authenticated())
-            .formLogin(form -> form
-                .loginPage("/login")
-                .usernameParameter("email")
-                .passwordParameter("contrasena")
-                .failureHandler((peticion, respuesta, error) -> respuesta.sendRedirect(peticion.getContextPath()
-                        + (error instanceof LockedException ? "/login?sinConfirmar" : "/login?error")))
-                .permitAll())
-            .addFilterBefore(new CuentaActivaFilter(usuarioRepository), AuthorizationFilter.class)
-            .logout(logout -> logout
-                .logoutSuccessUrl("/login?logout"));
+                                                .anyRequest().authenticated())
+                                .formLogin(form -> form
+                                                .loginPage("/login")
+                                                .usernameParameter("email")
+                                                .passwordParameter("contrasena")
+                                                .failureHandler((peticion, respuesta, error) -> respuesta
+                                                                .sendRedirect(peticion.getContextPath()
+                                                                                + (error instanceof LockedException
+                                                                                                ? "/login?sinConfirmar"
+                                                                                                : "/login?error")))
+                                                .permitAll())
+                                .addFilterBefore(new CuentaActivaFilter(usuarioRepository), AuthorizationFilter.class)
+                                .logout(logout -> logout
+                                                .logoutSuccessUrl("/login?logout"));
 
-        if (!proveedores.getRegistros().isEmpty()) {
-            http.oauth2Login(login -> login
-                    .clientRegistrationRepository(
-                            new InMemoryClientRegistrationRepository(proveedores.getRegistros()))
-                    .loginPage("/login")
-                    .failureUrl("/login?errorExterno")
-                    .userInfoEndpoint(info -> info
-                            .oidcUserService(oauth::google)
-                            .userService(oauth::github)));
+                if (!proveedores.getRegistros().isEmpty()) {
+                        http.oauth2Login(login -> login
+                                        .clientRegistrationRepository(
+                                                        new InMemoryClientRegistrationRepository(
+                                                                        proveedores.getRegistros()))
+                                        .loginPage("/login")
+                                        .failureUrl("/login?errorExterno")
+                                        .userInfoEndpoint(info -> info
+                                                        .oidcUserService(oauth::google)
+                                                        .userService(oauth::github)));
+                }
+
+                return http.build();
         }
 
-        return http.build();
-    }
-
-    @Bean
-    PasswordEncoder passwordEncoder() {
-        // Guarda las contraseñas como {bcrypt}...
-        return PasswordEncoderFactories.createDelegatingPasswordEncoder();
-    }
+        @Bean
+        PasswordEncoder passwordEncoder() {
+                // Guarda las contraseñas como {bcrypt}...
+                return PasswordEncoderFactories.createDelegatingPasswordEncoder();
+        }
 }

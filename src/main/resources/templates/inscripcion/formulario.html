@@ -19,7 +19,8 @@
             <input type="hidden" name="idTorneo"
                 th:value="${torneo.idTorneo}">
 
-            <div class="mb-3">
+            <!-- Formulario para administrador -->
+            <div th:if="${esAdmin}" class="mb-3">
 
                 <label class="form-label">Usuario</label>
 
@@ -33,6 +34,18 @@
                     </option>
 
                 </select>
+
+            </div>
+
+            <!-- Formulario para usuario normal -->
+            <div th:if="${!esAdmin}" class="mb-3">
+
+                <label class="form-label">Usuario</label>
+
+                <input type="text"
+                    class="form-control"
+                    th:value="${nombreUsuarioActual}"
+                    readonly>
 
             </div>
 

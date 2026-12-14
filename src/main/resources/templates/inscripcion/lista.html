@@ -74,8 +74,10 @@
 
                         <td>
 
+                            <!-- Cancelar inscripcion -->
                             <div th:if="${inscripcion.estado.name() == 'ACTIVA'
-                                and torneo.estado.name() == 'ABIERTO'}">
+                                and torneo.estado.name() == 'ABIERTO'
+                                and (esAdmin or inscripcion.usuario.idUsuario == idUsuarioActual)}">
 
                                 <div th:replace="~{fragments/confirmacion :: boton(
                                     @{/inscripcion/cancelar/{id}(id=${inscripcion.idInscripcion})},

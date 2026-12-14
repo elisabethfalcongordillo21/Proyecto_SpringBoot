@@ -14,12 +14,19 @@ import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.WebDataBinder;
+
+import jakarta.servlet.http.HttpServletRequest;
 
 import com._daw.proyecto.torneos.entity.Torneo;
 import com._daw.proyecto.torneos.enums.EstadoTorneo;
 import com._daw.proyecto.torneos.service.TorneoService;
 import com._daw.proyecto.torneos.service.PdfService;
 import com._daw.proyecto.datos.repository.JuegoRepository;
+import com._daw.proyecto.seguridad.model.Usuario;
+import com._daw.proyecto.seguridad.repository.UsuarioRepository;
+import com._daw.proyecto.seguridad.service.UsuarioAutenticado;
 
 @Controller
 @RequestMapping("/torneo")
@@ -34,13 +41,30 @@ public class TorneoController {
     @Autowired
     private PdfService pdfService;
 
+    @Autowired
+    private UsuarioRepository usuarioRepository;
+
+    // Campos permitidos en el formulario
+    @InitBinder("torneo")
+    public void configurarFormulario(WebDataBinder binder) {
+        binder.setAllowedFields(
+            "idTorneo", "nombre", "descripcion", "juego",
+            "fechaInicio", "fechaFin", "maxParticipantes"
+        );
+    }
+
     // Listar y buscar torneos
     @GetMapping("/lista")
     public String listar(
             @RequestParam(defaultValue = "0") int pagina,
             @RequestParam(defaultValue = "") String nombre,
             @RequestParam(required = false) EstadoTorneo estado,
+            HttpServletRequest peticion,
             Model model) {
+
+        if (pagina < 0) {
+            pagina = 0;
+        }
 
         Page<Torneo> torneos;
 
@@ -64,6 +88,10 @@ public class TorneoController {
         model.addAttribute("estado", estado);
         model.addAttribute("pagina", pagina);
         model.addAttribute("juegos", juegoRepository.findAll());
+
+        // Permisos del usuario
+        model.addAttribute("esAdmin", peticion.isUserInRole("ADMIN"));
+        model.addAttribute("esUsuario", peticion.isUserInRole("USUARIO"));
 
         return "torneo/lista";
     }
@@ -101,9 +129,32 @@ public class TorneoController {
 
     // Guardar torneo
     @PostMapping("/guardar")
-    public String guardar(@ModelAttribute Torneo torneo,
-                          Model model,
-                          RedirectAttributes ra) {
+    public String guardar(
+            @ModelAttribute Torneo torneo,
+            @AuthenticationPrincipal UsuarioAutenticado actual,
+            Model model,
+            RedirectAttributes ra) {
+
+        if (actual == null) {
+            return "redirect:/login";
+        }
+
+        // Asignar el organizador al crear un torneo
+        if (torneo.getIdTorneo() == null) {
+
+            Usuario organizador = usuarioRepository
+                .findById(actual.getIdUsuario())
+                .orElse(null);
+
+            if (organizador == null) {
+                ra.addFlashAttribute(
+                    "error", "No se encuentra el organizador"
+                );
+                return "redirect:/torneo/lista";
+            }
+
+            torneo.setOrganizador(organizador);
+        }
 
         Torneo resultado = null;
 
@@ -121,7 +172,9 @@ public class TorneoController {
             return "torneo/formulario";
         }
 
-        ra.addFlashAttribute("mensaje", "Torneo guardado correctamente");
+        ra.addFlashAttribute(
+            "mensaje", "Torneo guardado correctamente"
+        );
 
         return "redirect:/torneo/lista";
     }
@@ -132,9 +185,13 @@ public class TorneoController {
                            RedirectAttributes ra) {
 
         if (torneoService.eliminarTorneo(id)) {
-            ra.addFlashAttribute("mensaje", "Torneo eliminado correctamente");
+            ra.addFlashAttribute(
+                "mensaje", "Torneo eliminado correctamente"
+            );
         } else {
-            ra.addFlashAttribute("error", "No se puede eliminar el torneo");
+            ra.addFlashAttribute(
+                "error", "No se puede eliminar el torneo"
+            );
         }
 
         return "redirect:/torneo/lista";
@@ -146,9 +203,13 @@ public class TorneoController {
                            RedirectAttributes ra) {
 
         if (torneoService.cancelarTorneo(id)) {
-            ra.addFlashAttribute("mensaje", "Torneo cancelado correctamente");
+            ra.addFlashAttribute(
+                "mensaje", "Torneo cancelado correctamente"
+            );
         } else {
-            ra.addFlashAttribute("error", "No se puede cancelar el torneo");
+            ra.addFlashAttribute(
+                "error", "No se puede cancelar el torneo"
+            );
         }
 
         return "redirect:/torneo/lista";
@@ -157,11 +218,13 @@ public class TorneoController {
     // Cerrar las inscripciones
     @PostMapping("/cerrar/{id}")
     public String cerrar(@PathVariable Long id,
-                        RedirectAttributes ra) {
+                         RedirectAttributes ra) {
 
         if (torneoService.cerrarTorneo(id)) {
 
-            ra.addFlashAttribute("mensaje", "Inscripciones cerradas");
+            ra.addFlashAttribute(
+                "mensaje", "Inscripciones cerradas"
+            );
 
         } else {
 
@@ -188,24 +251,20 @@ public class TorneoController {
             @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
             LocalDate hasta) {
 
-        // Comprobar que las fechas son correctas
         if (desde != null && hasta != null && hasta.isBefore(desde)) {
             return ResponseEntity.badRequest().build();
         }
 
-        // Obtener los torneos filtrados
         List<Torneo> torneos = torneoService.obtenerTorneosPdf(
             idJuego, desde, hasta
         );
 
-        // Generar el documento
         byte[] pdf = pdfService.generarPdfTorneos(torneos);
 
         if (pdf == null) {
             return ResponseEntity.internalServerError().build();
         }
 
-        // Descargar el documento
         return ResponseEntity.ok()
             .header(
                 HttpHeaders.CONTENT_DISPOSITION,

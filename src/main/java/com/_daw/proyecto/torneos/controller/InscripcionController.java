@@ -6,6 +6,9 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+
+import jakarta.servlet.http.HttpServletRequest;
 
 import com._daw.proyecto.torneos.entity.Torneo;
 import com._daw.proyecto.torneos.entity.Inscripcion;
@@ -13,6 +16,7 @@ import com._daw.proyecto.torneos.enums.EstadoTorneo;
 import com._daw.proyecto.torneos.service.TorneoService;
 import com._daw.proyecto.torneos.service.InscripcionService;
 import com._daw.proyecto.seguridad.repository.UsuarioRepository;
+import com._daw.proyecto.seguridad.service.UsuarioAutenticado;
 
 @Controller
 @RequestMapping("/inscripcion")
@@ -32,6 +36,8 @@ public class InscripcionController {
     public String listar(
             @PathVariable Long idTorneo,
             @RequestParam(defaultValue = "0") int pagina,
+            @AuthenticationPrincipal UsuarioAutenticado actual,
+            HttpServletRequest peticion,
             Model model,
             RedirectAttributes ra) {
 
@@ -40,6 +46,10 @@ public class InscripcionController {
         if (torneo == null) {
             ra.addFlashAttribute("error", "El torneo no existe");
             return "redirect:/torneo/lista";
+        }
+
+        if (actual == null) {
+            return "redirect:/login";
         }
 
         if (pagina < 0) {
@@ -59,19 +69,27 @@ public class InscripcionController {
         );
 
         model.addAttribute("pagina", pagina);
+        model.addAttribute("idUsuarioActual", actual.getIdUsuario());
+        model.addAttribute("esAdmin", peticion.isUserInRole("ADMIN"));
 
         return "inscripcion/lista";
     }
 
     // Mostrar formulario de inscripcion
     @GetMapping("/nueva/{idTorneo}")
-    public String nueva(@PathVariable Long idTorneo,
-                        Model model,
-                        RedirectAttributes ra) {
+    public String nueva(
+            @PathVariable Long idTorneo,
+            @AuthenticationPrincipal UsuarioAutenticado actual,
+            HttpServletRequest peticion,
+            Model model,
+            RedirectAttributes ra) {
+
+        if (actual == null) {
+            return "redirect:/login";
+        }
 
         Torneo torneo = torneoService.buscarPorId(idTorneo);
 
-        // Comprobar que existe el torneo
         if (torneo == null) {
             ra.addFlashAttribute("error", "El torneo no existe");
             return "redirect:/torneo/lista";
@@ -97,20 +115,43 @@ public class InscripcionController {
         }
 
         model.addAttribute("torneo", torneo);
+        model.addAttribute("idUsuarioActual", actual.getIdUsuario());
+        model.addAttribute("nombreUsuarioActual", actual.getNombre());
+        model.addAttribute("esAdmin", peticion.isUserInRole("ADMIN"));
 
-        // Mostrar solamente usuarios activos y confirmados
-        model.addAttribute("usuarios",
-            usuarioRepository.findByActivoTrueAndConfirmadoTrue()
-        );
+        // Solo el administrador puede seleccionar otros usuarios
+        if (peticion.isUserInRole("ADMIN")) {
+
+            model.addAttribute("usuarios",
+                usuarioRepository.findByActivoTrueAndConfirmadoTrue()
+            );
+        }
 
         return "inscripcion/formulario";
     }
 
     // Inscribir a un usuario
     @PostMapping("/guardar")
-    public String guardar(@RequestParam Long idTorneo,
-                          @RequestParam Long idUsuario,
-                          RedirectAttributes ra) {
+    public String guardar(
+            @RequestParam Long idTorneo,
+            @RequestParam(required = false) Long idUsuario,
+            @AuthenticationPrincipal UsuarioAutenticado actual,
+            HttpServletRequest peticion,
+            RedirectAttributes ra) {
+
+        if (actual == null) {
+            return "redirect:/login";
+        }
+
+        // Un usuario normal solo puede inscribirse a si mismo
+        if (!peticion.isUserInRole("ADMIN")) {
+            idUsuario = actual.getIdUsuario();
+        }
+
+        if (idUsuario == null) {
+            ra.addFlashAttribute("error", "Selecciona un usuario");
+            return "redirect:/inscripcion/lista/" + idTorneo;
+        }
 
         if (inscripcionService.inscribirUsuario(idTorneo, idUsuario)) {
 
@@ -129,8 +170,15 @@ public class InscripcionController {
 
     // Cancelar una inscripcion
     @PostMapping("/cancelar/{id}")
-    public String cancelar(@PathVariable Long id,
-                           RedirectAttributes ra) {
+    public String cancelar(
+            @PathVariable Long id,
+            @AuthenticationPrincipal UsuarioAutenticado actual,
+            HttpServletRequest peticion,
+            RedirectAttributes ra) {
+
+        if (actual == null) {
+            return "redirect:/login";
+        }
 
         Inscripcion inscripcion = inscripcionService.buscarPorId(id);
 
@@ -140,6 +188,19 @@ public class InscripcionController {
         }
 
         Long idTorneo = inscripcion.getTorneo().getIdTorneo();
+
+        // Comprobar los permisos
+        if (!peticion.isUserInRole("ADMIN")) {
+
+            if (!inscripcion.getUsuario().getIdUsuario()
+                    .equals(actual.getIdUsuario())) {
+
+                ra.addFlashAttribute("error",
+                    "No puedes cancelar la inscripcion de otro usuario");
+
+                return "redirect:/inscripcion/lista/" + idTorneo;
+            }
+        }
 
         if (inscripcionService.cancelarInscripcion(id)) {
 

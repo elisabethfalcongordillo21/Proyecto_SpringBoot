@@ -7,6 +7,8 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.data.domain.PageRequest;
 
+import jakarta.servlet.http.HttpServletRequest;
+
 import com._daw.proyecto.torneos.entity.Torneo;
 import com._daw.proyecto.torneos.entity.PartidoTorneo;
 import com._daw.proyecto.torneos.enums.EstadoPartido;
@@ -29,6 +31,7 @@ public class PartidoTorneoController {
     public String listar(
             @PathVariable Long idTorneo,
             @RequestParam(defaultValue = "0") int pagina,
+            HttpServletRequest peticion,
             Model model,
             RedirectAttributes ra) {
 
@@ -52,6 +55,7 @@ public class PartidoTorneoController {
         );
 
         model.addAttribute("pagina", pagina);
+        model.addAttribute("esAdmin", peticion.isUserInRole("ADMIN"));
 
         return "partido/lista";
     }
