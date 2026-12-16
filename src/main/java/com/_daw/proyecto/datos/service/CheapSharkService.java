@@ -116,10 +116,17 @@ public class CheapSharkService {
 
     private Juego obtenerOCrearJuego(DealDto d) {
         return juegoRepository.findByIdCheapshark(d.gameId()).orElseGet(() -> {
-            Juego j = new Juego();
+            // Si ya existe un juego con ese nombre, se reutiliza para que salten sus avisos
+            Juego j = juegoRepository.findFirstByNombreIgnoreCaseAndIdCheapsharkIsNull(nombreJuego(d))
+                    .orElseGet(() -> {
+                        Juego nuevo = new Juego();
+                        nuevo.setNombre(nombreJuego(d));
+                        return nuevo;
+                    });
             j.setIdCheapshark(d.gameId());
-            j.setNombre(nombreJuego(d));
-            j.setImagen(d.thumb());
+            if (j.getImagen() == null) {
+                j.setImagen(d.thumb());
+            }
             return juegoRepository.save(j);
         });
     }

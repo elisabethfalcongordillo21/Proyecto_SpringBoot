@@ -28,6 +28,8 @@ public class BusquedaPartidosController {
                          @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate hasta,
                          @PageableDefault(size = 10, sort = "fechaPartido", direction = Sort.Direction.DESC) Pageable pageable,
                          Model model) {
+        model.addAttribute("orden", pageable.getSort().stream()
+                .anyMatch(o -> o.isAscending()) ? "fechaPartido,asc" : "fechaPartido,desc");
         model.addAttribute("pagina", partidoBusquedaService.buscar(
                 juegoId, estado, texto, desde, hasta, pageable));
         model.addAttribute("juegos", partidoBusquedaService.listarJuegos());

@@ -7,4 +7,5 @@ import java.util.Optional;
 public interface JuegoRepository extends JpaRepository<Juego, Long> {
     Optional<Juego> findByIdPandascore(Long idPandascore);
     Optional<Juego> findByIdCheapshark(String idCheapshark);
+    Optional<Juego> findFirstByNombreIgnoreCaseAndIdCheapsharkIsNull(String nombre);
 }

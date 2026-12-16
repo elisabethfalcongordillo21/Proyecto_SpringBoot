@@ -35,7 +35,14 @@
                     <label for="hasta" class="form-label">Hasta</label>
                     <input id="hasta" type="date" name="hasta" th:value="${hasta}" class="form-control">
                 </div>
-                <div class="col-12 col-md-6 d-flex align-items-end gap-2">
+                <div class="col-12 col-md-3">
+                    <label for="sort" class="form-label">Ordenar por</label>
+                    <select id="sort" name="sort" class="form-select">
+                        <option value="fechaPartido,desc" th:selected="${orden == 'fechaPartido,desc'}">Más recientes primero</option>
+                        <option value="fechaPartido,asc" th:selected="${orden == 'fechaPartido,asc'}">Más antiguos primero</option>
+                    </select>
+                </div>
+                <div class="col-12 col-md-3 d-flex align-items-end gap-2">
                     <button type="submit" class="btn btn-primary">Buscar</button>
                     <a th:href="@{/buscar}" class="btn btn-outline-secondary">Limpiar</a>
                 </div>
@@ -70,14 +77,14 @@
         <ul class="pagination">
             <li class="page-item" th:classappend="${pagina.first} ? 'disabled'">
                 <a class="page-link"
-                   th:href="@{/buscar(texto=${texto}, juegoId=${juegoId}, estado=${estado}, desde=${desde}, hasta=${hasta}, page=${pagina.number - 1})}">Anterior</a>
+                   th:href="@{/buscar(texto=${texto}, juegoId=${juegoId}, estado=${estado}, desde=${desde}, hasta=${hasta}, sort=${orden}, page=${pagina.number - 1})}">Anterior</a>
             </li>
             <li class="page-item disabled">
                 <span class="page-link" th:text="${pagina.number + 1} + ' de ' + ${pagina.totalPages}"></span>
             </li>
             <li class="page-item" th:classappend="${pagina.last} ? 'disabled'">
                 <a class="page-link"
-                   th:href="@{/buscar(texto=${texto}, juegoId=${juegoId}, estado=${estado}, desde=${desde}, hasta=${hasta}, page=${pagina.number + 1})}">Siguiente</a>
+                   th:href="@{/buscar(texto=${texto}, juegoId=${juegoId}, estado=${estado}, desde=${desde}, hasta=${hasta}, sort=${orden}, page=${pagina.number + 1})}">Siguiente</a>
             </li>
         </ul>
     </nav>

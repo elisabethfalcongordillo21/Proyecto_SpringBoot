@@ -5,6 +5,7 @@ import com._daw.proyecto.datos.repository.*;
 import com._daw.proyecto.seguridad.model.Usuario;
 import com._daw.proyecto.seguridad.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.core.annotation.Order;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
@@ -16,6 +17,7 @@ import java.util.*;
 
 @Component
 @Profile("dev")
+@Order(2)
 @RequiredArgsConstructor
 public class DatosSeeder implements CommandLineRunner {
     private static final String[] JUEGOS = {
